@@ -1,0 +1,13 @@
+{
+  "wiki_dir": "wiki",
+  "sources_dir": "sources",
+  "log": "docs/wiki/log.md",
+  "decisions_dir": "plans/Decisions",
+  "gotchas_dir": "",
+  "private_dirs": [
+    "Important Docs",
+    "plans-private"
+  ],
+  "public_repo": true,
+  "agent_model": "hierarchical"
+}

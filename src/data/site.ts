@@ -192,8 +192,8 @@ export type CommissionRow = {
 // file, with the minimum rounded down and the maximum rounded up to 2 d.p. so
 // the published range always encloses the actual rates.
 //
-// These ranges cover `rateCardAmcs` ONLY — the ten AMCs flagged
-// `rateCardOnFile` below — NOT the full fourteen-AMC empanelment. Widening the
+// These ranges cover `rateCardAmcs` ONLY — the fourteen AMCs flagged
+// `rateCardOnFile` below — NOT the full eighteen-AMC empanelment. Widening the
 // list of AMCs named beside this table without first re-deriving the figures
 // from their rate cards would make a statutory claim the documents do not
 // support. Re-derive, then flip `rateCardOnFile`, when new rate cards arrive.
@@ -203,6 +203,12 @@ export type CommissionRow = {
 //     < 50 L). The BASE Plus column is used here, being the highest, so the
 //     range encloses whichever slab actually applies as AUM moves. quant trail
 //     is perpetual, so its rates land in BOTH year columns.
+//   - Bank of India, HSBC, Invesco and Trust were added on 2026-12-03. Every one
+//     of their scheme rates sits inside the existing ranges EXCEPT ultra-short
+//     schemes (BOI 0.30, HSBC 0.25, Invesco 0.381), which lifted the Liquid &
+//     Cash ceiling from 0.21 to 0.39. The Trust card covers December 2026 only
+//     (not the full quarter); its rates are inside every range, so the ranges
+//     are unaffected, but renew it when the Q1 FY28 card arrives.
 //   - The quant card on file is dated 1–31 August 2026 and has lapsed; it needs
 //     replacing with one covering the current `commissionPeriod`.
 // `qsif_Long_Short_Funds_...pdf` in the same folder is deliberately EXCLUDED:
@@ -239,8 +245,8 @@ export const commissionSchedule: CommissionRow[] = [
   {
     assetClass: 'Liquid & Cash Management',
     subCategories: 'Overnight, Liquid, Money Market, Ultra Short Duration, Low Duration',
-    year1: '0.02% - 0.21%',
-    year2Plus: '0.02% - 0.21%',
+    year1: '0.02% - 0.39%',
+    year2Plus: '0.02% - 0.39%',
   },
   {
     assetClass: 'Passive, Index & Fund-of-Funds',
@@ -256,8 +262,8 @@ export const commissionSchedule: CommissionRow[] = [
 export const commissionPeriod = '1 October 2026 to 31 December 2026';
 
 // AMCs Abhijit is empanelled with. Sourced from
-// `Important Docs/Commission Structure/Empanelment List.xlsx`, which records all
-// fourteen as Applied = Yes, Empanelment Done = Yes.
+// `Important Docs/Commission Structure/Empanelment List.xlsx` (refreshed
+// 2026-12-03), which records all eighteen as Applied = Yes, Empanelment Done = Yes.
 //
 // `rateCardOnFile` is a SEPARATE fact from empanelment and the two must never be
 // conflated: it is true only where that AMC's current brokerage rate card is
@@ -268,7 +274,7 @@ export const commissionPeriod = '1 October 2026 to 31 December 2026';
 //
 // Logos are reproduced unaltered, on a white tile, with the AMC name as alt
 // text — every one of these marks is dark artwork drawn for a light background.
-// The tile is what makes fourteen different aspect ratios read as one band;
+// The tile is what makes eighteen different aspect ratios read as one band;
 // wherever these are displayed, the "empanelment is not an endorsement" line
 // must be displayed with them.
 //
@@ -276,7 +282,7 @@ export const commissionPeriod = '1 October 2026 to 31 December 2026';
 // ICICI source shipped as a 180x180 canvas that was only 41% logo, which made
 // it render visually half the size of the others no matter what CSS said) and
 // capped at 480px wide (the Edelweiss SVG rasterised to 11134px). `maxH` then
-// balances the spread of true aspect ratios — 2.01:1 to 5.93:1 — so each mark
+// balances the spread of true aspect ratios — 2.01:1 to 6.76:1 — so each mark
 // occupies a similar area, because the eye compares area, not height: roughly
 // `max-h-12` at 2:1 down to `max-h-9` past 4:1, where the tile's width becomes
 // the real constraint. Re-measure and re-pick `maxH` when a logo is replaced.
@@ -301,14 +307,21 @@ export const empanelledAmcs: AmcPartner[] = [
   { name: 'Aditya Birla Sun Life Mutual Fund', logo: 'images/amc/aditya-birla-sun-life.png', maxH: 'max-h-11', rateCardOnFile: false },
   // 5.93:1
   { name: 'Axis Mutual Fund', logo: 'images/amc/axis.png', maxH: 'max-h-9', rateCardOnFile: true },
+  // 3.18:1 — the source is only 170x81, so it renders soft on retina. Swap in a
+  // larger file if one turns up; nothing else needs changing.
+  { name: 'Bank of India Mutual Fund', logo: 'images/amc/bank-of-india.png', maxH: 'max-h-10', rateCardOnFile: true },
   // 4.96:1 — width-limited by the tile in practice
   { name: 'DSP Mutual Fund', logo: 'images/amc/dsp.png', maxH: 'max-h-9', rateCardOnFile: true },
   // 5.05:1
   { name: 'Edelweiss Mutual Fund', logo: 'images/amc/edelweiss.png', maxH: 'max-h-9', rateCardOnFile: true },
   // 2.93:1
   { name: 'HDFC Mutual Fund', logo: 'images/amc/hdfc.png', maxH: 'max-h-10', rateCardOnFile: false },
+  // 6.76:1 — the widest mark, width-limited by the tile
+  { name: 'HSBC Mutual Fund', logo: 'images/amc/hsbc.png', maxH: 'max-h-8', rateCardOnFile: true },
   // 2.05:1 — the most compact mark, so it gets the most height
   { name: 'ICICI Prudential Mutual Fund', logo: 'images/amc/icici-prudential.png', maxH: 'max-h-12', rateCardOnFile: true },
+  // 4.03:1
+  { name: 'Invesco Mutual Fund', logo: 'images/amc/invesco.png', maxH: 'max-h-10', rateCardOnFile: true },
   // 2.01:1
   { name: 'ITI Mutual Fund', logo: 'images/amc/iti.png', maxH: 'max-h-12', rateCardOnFile: false },
   // 2.97:1
@@ -321,6 +334,8 @@ export const empanelledAmcs: AmcPartner[] = [
   { name: 'quant Mutual Fund', logo: 'images/amc/quant.png', maxH: 'max-h-11', rateCardOnFile: true },
   // 5.22:1
   { name: 'SBI Mutual Fund', logo: 'images/amc/sbi.png', maxH: 'max-h-9', rateCardOnFile: false },
+  // 4.62:1
+  { name: 'Trust Mutual Fund', logo: 'images/amc/trust.png', maxH: 'max-h-9', rateCardOnFile: true },
   // 2.55:1
   { name: 'UTI Mutual Fund', logo: 'images/amc/uti.png', maxH: 'max-h-11', rateCardOnFile: true },
   // 4.42:1

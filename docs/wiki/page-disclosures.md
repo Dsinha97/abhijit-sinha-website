@@ -39,10 +39,10 @@ Source: [disclosures.md](../sources/disclosures.md). Title: "Regulatory Disclosu
    `empanelledAmcs.map((amc) => amc.name).join(', ')`. **Anything consuming `empanelledAmcs` must go
    through `.name`** — see [regulatory-compliance](regulatory-compliance.md) for why placeholder
    figures on this page stay visibly marked.
-4. **Empanelled Asset Management Companies** *(added 2026-09-03)* — all fourteen AMCs as logo
+4. **Empanelled Asset Management Companies** *(added 2026-09-03)* — all eighteen AMCs as logo
    tiles in a responsive grid (2 / 3 / 4 / 5 columns), sitting **directly beneath the commission
    table** so the "which AMCs does this table actually cover" question is answered on the spot. The
-   wall used to live in the footer; fourteen tiles is a page section, not a footer block, so the
+   wall used to live in the footer; eighteen tiles is a page section, not a footer block, so the
    footer now carries a one-line pointer here instead. Tile mechanics are in
    [design-system](design-system.md#amc-logo-tiles).
 
@@ -57,7 +57,7 @@ Source: [disclosures.md](../sources/disclosures.md). Title: "Regulatory Disclosu
 
 `site.ts` exports **two** lists and this page uses both, for different claims:
 
-- `empanelledAmcs` — every AMC the ARN is empanelled with (fourteen as of 2026-09-03). Empanelment
+- `empanelledAmcs` — every AMC the ARN is empanelled with (eighteen as of 2026-12-03). Empanelment
   is a distribution arrangement; listing it claims nothing about rates.
 - `rateCardAmcs` — the subset with `rateCardOnFile: true`, meaning that AMC's current brokerage
   rate card is actually held in `Important Docs/Commission Structure/` and its scheme rates are

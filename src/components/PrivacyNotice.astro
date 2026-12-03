@@ -31,22 +31,35 @@ import { url } from '../lib/url';
   hidden
   class="fixed bottom-0 left-0 z-[60] w-screen translate-y-full border-t border-slate-200 bg-white shadow-[0_-4px_24px_rgba(15,23,42,0.12)] transition-transform duration-300 motion-reduce:transition-none"
 >
-  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center">
+  <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 sm:px-6 lg:flex-row lg:items-center">
     <div class="min-w-0 flex-1 text-sm text-slate-700">
       <p class="font-semibold text-slate-900">Your privacy on this site</p>
       <p class="mt-1">
         This website sets <strong>no tracking cookies</strong> and does not track you across other
-        sites. To see which pages are useful we count visits in a way that stores no IP address, no
-        browser fingerprint and no personal data, using an identifier that changes daily and cannot
-        be traced back to you. The one exception is the anti-spam check on our enquiry forms, which
-        may set a short-lived cookie of its own to record that the check was passed. Read the{' '}
-        <a
-          href={url('privacy-policy')}
-          class="text-accent underline underline-offset-2 hover:no-underline"
-        >
-          Privacy Policy
-        </a>.
+        sites.
       </p>
+      {/* The rest of the notice sits in a native <details>, so a phone shows
+          two short lines and two buttons instead of half a screen of text. The
+          full wording, including the Turnstile cookie exception, is one tap
+          away and is repeated in Privacy Policy §5.6. */}
+      <details class="mt-1">
+        <summary class="inline-flex min-h-[44px] cursor-pointer items-center text-accent underline underline-offset-2 hover:no-underline">
+          How visits are counted
+        </summary>
+        <p class="pb-1">
+          To see which pages are useful we count visits in a way that stores no IP address, no
+          browser fingerprint and no personal data, using an identifier that changes daily and
+          cannot be traced back to you. The one exception is the anti-spam check on our enquiry
+          forms, which may set a short-lived cookie of its own to record that the check was
+          passed. Read the{' '}
+          <a
+            href={url('privacy-policy')}
+            class="text-accent underline underline-offset-2 hover:no-underline"
+          >
+            Privacy Policy
+          </a>.
+        </p>
+      </details>
     </div>
 
     <div class="flex shrink-0 flex-wrap gap-2">

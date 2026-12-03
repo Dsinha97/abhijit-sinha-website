@@ -49,13 +49,13 @@ These three patterns recur across pages (see [site-architecture](site-architectu
 
 ## AMC logo tiles
 
-The empanelled-AMC wall on [disclosures](page-disclosures.md) is fourteen third-party logos in one
+The empanelled-AMC wall on [disclosures](page-disclosures.md) is eighteen third-party logos in one
 grid, and third-party marks are the hardest thing on this site to make look deliberate. Three rules
 carry it, all of them learned by getting it wrong first:
 
 - **A fixed white tile per mark, `object-contain`, alt text = the AMC's name.** Every one of these
   logos is dark artwork drawn for a light background, so the tile is not decoration — it is the only
-  thing that keeps them legible and stops fourteen different canvas colours from showing through.
+  thing that keeps them legible and stops eighteen different canvas colours from showing through.
   The wall was in the navy footer until 2026-09-03, where the tile was doing even more work.
 - **Trim each PNG to the mark's own bounds before committing it.** The ICICI source arrived as a
   180×180 canvas that was only 41% logo, so it rendered at half the visual size of its neighbours no
