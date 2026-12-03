@@ -192,7 +192,7 @@ export type CommissionRow = {
 // file, with the minimum rounded down and the maximum rounded up to 2 d.p. so
 // the published range always encloses the actual rates.
 //
-// These ranges cover `rateCardAmcs` ONLY — the fourteen AMCs flagged
+// These ranges cover `rateCardAmcs` ONLY — the sixteen AMCs flagged
 // `rateCardOnFile` below — NOT the full eighteen-AMC empanelment. Widening the
 // list of AMCs named beside this table without first re-deriving the figures
 // from their rate cards would make a statutory claim the documents do not
@@ -209,6 +209,13 @@ export type CommissionRow = {
 //     Cash ceiling from 0.21 to 0.39. The Trust card covers December 2026 only
 //     (not the full quarter); its rates are inside every range, so the ranges
 //     are unaffected, but renew it when the Q1 FY28 card arrives.
+//   - SBI and Aditya Birla Sun Life (Oct–Dec 2026 cards) were added on 2026-12-03
+//     with Abhijit's go-ahead. Three bounds widened because their rows fall
+//     outside: Solution-Oriented min 0.51→0.39 (SBI Children's Savings Plan
+//     0.398), Liquid & Cash max 0.39→0.49 (ABSL Ultra Short to Short 0.49, SBI
+//     0.42, both Low Duration), Passive & FoF max 0.85→1.00 (SBI Dynamic Asset
+//     Allocation Active FoF 1.000, filed under FoF as the card does). All other
+//     rows of both cards sit inside the existing ranges.
 //   - The quant card on file is dated 1–31 August 2026 and has lapsed; it needs
 //     replacing with one covering the current `commissionPeriod`.
 // `qsif_Long_Short_Funds_...pdf` in the same folder is deliberately EXCLUDED:
@@ -232,8 +239,8 @@ export const commissionSchedule: CommissionRow[] = [
   {
     assetClass: 'Solution-Oriented Schemes',
     subCategories: "Retirement funds and Children's funds (lock-in applies)",
-    year1: '0.51% - 1.11%',
-    year2Plus: '0.51% - 1.11%',
+    year1: '0.39% - 1.11%',
+    year2Plus: '0.39% - 1.11%',
   },
   {
     assetClass: 'Debt & Fixed Income',
@@ -245,15 +252,15 @@ export const commissionSchedule: CommissionRow[] = [
   {
     assetClass: 'Liquid & Cash Management',
     subCategories: 'Overnight, Liquid, Money Market, Ultra Short Duration, Low Duration',
-    year1: '0.02% - 0.39%',
-    year2Plus: '0.02% - 0.39%',
+    year1: '0.02% - 0.49%',
+    year2Plus: '0.02% - 0.49%',
   },
   {
     assetClass: 'Passive, Index & Fund-of-Funds',
     subCategories:
       'Index Funds, ETF Fund-of-Funds, Gold & Silver FoFs, Overseas and Multi-Asset Fund-of-Funds',
-    year1: '0.03% - 0.85%',
-    year2Plus: '0.03% - 0.85%',
+    year1: '0.03% - 1.00%',
+    year2Plus: '0.03% - 1.00%',
   },
 ];
 
@@ -304,7 +311,7 @@ export const empanelledAmcs: AmcPartner[] = [
   // 2.52:1. The only source found for this one is 131x52 native, so unlike the
   // rest it renders at barely 1.2x DPR and looks slightly soft on retina.
   // Swap in a larger file if one turns up; nothing else needs changing.
-  { name: 'Aditya Birla Sun Life Mutual Fund', logo: 'images/amc/aditya-birla-sun-life.png', maxH: 'max-h-11', rateCardOnFile: false },
+  { name: 'Aditya Birla Sun Life Mutual Fund', logo: 'images/amc/aditya-birla-sun-life.png', maxH: 'max-h-11', rateCardOnFile: true },
   // 5.93:1
   { name: 'Axis Mutual Fund', logo: 'images/amc/axis.png', maxH: 'max-h-9', rateCardOnFile: true },
   // 3.18:1 — the source is only 170x81, so it renders soft on retina. Swap in a
@@ -333,7 +340,7 @@ export const empanelledAmcs: AmcPartner[] = [
   // 2.32:1 — lowercase 'quant' is the AMC's own styling, not a typo.
   { name: 'quant Mutual Fund', logo: 'images/amc/quant.png', maxH: 'max-h-11', rateCardOnFile: true },
   // 5.22:1
-  { name: 'SBI Mutual Fund', logo: 'images/amc/sbi.png', maxH: 'max-h-9', rateCardOnFile: false },
+  { name: 'SBI Mutual Fund', logo: 'images/amc/sbi.png', maxH: 'max-h-9', rateCardOnFile: true },
   // 4.62:1
   { name: 'Trust Mutual Fund', logo: 'images/amc/trust.png', maxH: 'max-h-9', rateCardOnFile: true },
   // 2.55:1

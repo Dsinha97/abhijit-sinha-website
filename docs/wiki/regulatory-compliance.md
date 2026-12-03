@@ -102,8 +102,8 @@ Figures are base trail per annum excluding GST, taken as the min/max across ever
 minimums rounded down and maximums rounded up so the published range always encloses actual rates.
 
 **Coverage is a subset of empanelment, and the page says so.** As of 2026-12-03 the ARN is
-empanelled with **eighteen** AMCs but only **fourteen** rate cards are used — Axis, Bank of India, DSP, Edelweiss, HSBC, ICICI
-Prudential, Invesco, Kotak Mahindra, Motilal Oswal, Nippon India, quant, Trust, UTI, WhiteOak Capital. `site.ts` tracks this with `rateCardOnFile` per
+empanelled with **eighteen** AMCs but only **sixteen** rate cards are used — Aditya Birla Sun Life, Axis, Bank of India, DSP, Edelweiss, HSBC, ICICI
+Prudential, Invesco, Kotak Mahindra, Motilal Oswal, Nippon India, quant, SBI, Trust, UTI, WhiteOak Capital. `site.ts` tracks this with `rateCardOnFile` per
 AMC and derives `rateCardAmcs` from it; only that list may be named beside the commission table, and
 the page states outright that the remaining AMCs' schemes are not reflected in the ranges. Naming
 all eighteen would assert a derivation from documents that do not exist. See
