@@ -39,8 +39,8 @@ import { url } from '../lib/url';
           <span>Monthly Investment</span>
           <span class="font-bold text-slate-900">₹<span id="sip-amount-val">10,000</span></span>
         </div>
-        <input type="range" id="sip-amount" min="500" max="200000" step="500" value="10000"
-          class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
+        <input type="range" id="sip-amount" aria-label="Monthly investment" min="500" max="200000" step="500" value="10000"
+          class="w-full h-11 py-[18px] bg-clip-content bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
       </div>
       <div>
         <div class="flex justify-between text-sm font-medium text-slate-800 mb-2">
@@ -68,16 +68,16 @@ import { url } from '../lib/url';
           </span>
           <span class="font-bold text-slate-900"><span id="sip-rate-val">12</span>%</span>
         </div>
-        <input type="range" id="sip-rate" min="4" max="12" step="0.5" value="12"
-          class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
+        <input type="range" id="sip-rate" aria-label="Expected annual return rate" min="4" max="12" step="0.5" value="12"
+          class="w-full h-11 py-[18px] bg-clip-content bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
       </div>
       <div>
         <div class="flex justify-between text-sm font-medium text-slate-800 mb-2">
           <span>Investment Horizon</span>
           <span class="font-bold text-slate-900"><span id="sip-years-val">10</span> Years</span>
         </div>
-        <input type="range" id="sip-years" min="1" max="30" step="1" value="10"
-          class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
+        <input type="range" id="sip-years" aria-label="Investment horizon in years" min="1" max="30" step="1" value="10"
+          class="w-full h-11 py-[18px] bg-clip-content bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
       </div>
     </div>
 
@@ -112,8 +112,8 @@ import { url } from '../lib/url';
           <span>Target Wealth Goal</span>
           <span class="font-bold text-slate-900">₹<span id="goal-amount-val">50,00,000</span></span>
         </div>
-        <input type="range" id="goal-amount" min="100000" max="20000000" step="100000" value="5000000"
-          class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
+        <input type="range" id="goal-amount" aria-label="Target wealth goal" min="100000" max="20000000" step="100000" value="5000000"
+          class="w-full h-11 py-[18px] bg-clip-content bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
       </div>
       <div>
         <div class="flex justify-between text-sm font-medium text-slate-800 mb-2">
@@ -141,24 +141,24 @@ import { url } from '../lib/url';
           </span>
           <span class="font-bold text-slate-900"><span id="goal-rate-val">12</span>%</span>
         </div>
-        <input type="range" id="goal-rate" min="4" max="12" step="0.5" value="12"
-          class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
+        <input type="range" id="goal-rate" aria-label="Expected annual return rate" min="4" max="12" step="0.5" value="12"
+          class="w-full h-11 py-[18px] bg-clip-content bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
       </div>
       <div>
         <div class="flex justify-between text-sm font-medium text-slate-800 mb-2">
           <span>Time to Reach Goal</span>
           <span class="font-bold text-slate-900"><span id="goal-years-val">10</span> Years</span>
         </div>
-        <input type="range" id="goal-years" min="1" max="30" step="1" value="10"
-          class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
+        <input type="range" id="goal-years" aria-label="Time to reach goal in years" min="1" max="30" step="1" value="10"
+          class="w-full h-11 py-[18px] bg-clip-content bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
       </div>
       <div>
         <div class="flex justify-between text-sm font-medium text-slate-800 mb-2">
           <span>Expected Inflation Rate</span>
           <span class="font-bold text-slate-900"><span id="goal-inflation-val">6</span>%</span>
         </div>
-        <input type="range" id="goal-inflation" min="0" max="10" step="0.5" value="6"
-          class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
+        <input type="range" id="goal-inflation" aria-label="Expected inflation rate" min="0" max="10" step="0.5" value="6"
+          class="w-full h-11 py-[18px] bg-clip-content bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
       </div>
     </div>
 
@@ -193,8 +193,8 @@ import { url } from '../lib/url';
           <span>Target Wealth Goal</span>
           <span class="font-bold text-slate-900">₹<span id="lumpsum-amount-val">50,00,000</span></span>
         </div>
-        <input type="range" id="lumpsum-amount" min="100000" max="20000000" step="100000" value="5000000"
-          class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
+        <input type="range" id="lumpsum-amount" aria-label="Target wealth goal" min="100000" max="20000000" step="100000" value="5000000"
+          class="w-full h-11 py-[18px] bg-clip-content bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
       </div>
       <div>
         <div class="flex justify-between text-sm font-medium text-slate-800 mb-2">
@@ -222,24 +222,24 @@ import { url } from '../lib/url';
           </span>
           <span class="font-bold text-slate-900"><span id="lumpsum-rate-val">12</span>%</span>
         </div>
-        <input type="range" id="lumpsum-rate" min="4" max="12" step="0.5" value="12"
-          class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
+        <input type="range" id="lumpsum-rate" aria-label="Expected annual return rate" min="4" max="12" step="0.5" value="12"
+          class="w-full h-11 py-[18px] bg-clip-content bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
       </div>
       <div>
         <div class="flex justify-between text-sm font-medium text-slate-800 mb-2">
           <span>Time to Reach Goal</span>
           <span class="font-bold text-slate-900"><span id="lumpsum-years-val">10</span> Years</span>
         </div>
-        <input type="range" id="lumpsum-years" min="1" max="30" step="1" value="10"
-          class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
+        <input type="range" id="lumpsum-years" aria-label="Time to reach goal in years" min="1" max="30" step="1" value="10"
+          class="w-full h-11 py-[18px] bg-clip-content bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
       </div>
       <div>
         <div class="flex justify-between text-sm font-medium text-slate-800 mb-2">
           <span>Expected Inflation Rate</span>
           <span class="font-bold text-slate-900"><span id="lumpsum-inflation-val">6</span>%</span>
         </div>
-        <input type="range" id="lumpsum-inflation" min="0" max="10" step="0.5" value="6"
-          class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
+        <input type="range" id="lumpsum-inflation" aria-label="Expected inflation rate" min="0" max="10" step="0.5" value="6"
+          class="w-full h-11 py-[18px] bg-clip-content bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900" />
       </div>
     </div>
 

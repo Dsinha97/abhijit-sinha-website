@@ -65,3 +65,12 @@ AGENTS.md
 
 # Local agent runs, decisions and gotchas: never committed (repo is public)
 plans-private/
+
+# project-brain
+Important Docs/
+plans-private/
+.worktrees/
+.council/
+.pb/
+.pii-store/
+__pycache__/

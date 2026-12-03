@@ -2,13 +2,15 @@
 interface Props {
   eyebrow?: string;
   title?: string;
+  /** Heading level for the title. Use "h2" when the card sits directly under the page h1. */
+  as?: 'h2' | 'h3';
 }
-const { eyebrow, title } = Astro.props;
+const { eyebrow, title, as: Heading = 'h3' } = Astro.props;
 ---
 
 <div class="rounded-xl border border-slate-200 bg-surface p-5 sm:p-6 h-full flex flex-col">
   {eyebrow && <p class="text-xs font-semibold tracking-wide text-accent uppercase mb-1">{eyebrow}</p>}
-  {title && <h3 class="text-lg font-bold text-slate-900 mb-2">{title}</h3>}
+  {title && <Heading class="text-lg font-bold text-slate-900 mb-2">{title}</Heading>}
   <div class="text-sm text-slate-600 flex-1">
     <slot />
   </div>

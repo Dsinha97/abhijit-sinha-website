@@ -12,10 +12,10 @@ const assetClasses = [
     risk: 'High / Moderately High',
     objective: 'Capital growth to outpace inflation for long-term goals like retirement or children’s higher education.',
     subCategories: [
-      'Flexi Cap & Multi Cap Funds — broad market exposure across large, mid, and small-cap companies',
-      'Large & Mid Cap Funds — stability of established leaders with mid-market growth potential',
-      'Large Cap & Index Solutions — core stability tracking bellwether indices',
-      'Tax-Saving Schemes (ELSS) — equity exposure with tax deduction benefits under Section 80C',
+      'Flexi Cap & Multi Cap Funds: broad market exposure across large, mid, and small-cap companies',
+      'Large & Mid Cap Funds: stability of established leaders with mid-market growth potential',
+      'Large Cap & Index Solutions: core stability tracking bellwether indices',
+      'Tax-Saving Schemes (ELSS): equity exposure with tax deduction benefits under Section 80C',
     ],
   },
   {
@@ -24,9 +24,9 @@ const assetClasses = [
     risk: 'Moderate / Moderately High',
     objective: 'Capital appreciation with lower volatility by combining equity and debt assets dynamically.',
     subCategories: [
-      'Dynamic Asset Allocation / Balanced Advantage Funds (BAF) — automated equity-debt rebalancing',
-      'Multi-Asset Allocation Funds — diversification across equity, fixed income, gold, and more',
-      'Aggressive / Conservative Hybrid Funds — fixed allocation mixes matching risk appetite',
+      'Dynamic Asset Allocation / Balanced Advantage Funds (BAF): automated equity-debt rebalancing',
+      'Multi-Asset Allocation Funds: diversification across equity, fixed income, gold, and more',
+      'Aggressive / Conservative Hybrid Funds: fixed allocation mixes matching risk appetite',
     ],
   },
   {
@@ -35,9 +35,9 @@ const assetClasses = [
     risk: 'Low to Moderate',
     objective: 'Steady returns, liquidity, and portfolio stability with minimal equity market exposure.',
     subCategories: [
-      'Corporate Bond & Banking / PSU Funds — high credit quality portfolios',
-      'Short Duration & Low Duration Funds — managing interest rate risk',
-      'Money Market Funds — short-term fixed income instruments',
+      'Corporate Bond & Banking / PSU Funds: high credit quality portfolios',
+      'Short Duration & Low Duration Funds: managing interest rate risk',
+      'Money Market Funds: short-term fixed income instruments',
     ],
   },
   {
@@ -46,9 +46,9 @@ const assetClasses = [
     risk: 'Very Low / Low',
     objective: 'High liquidity and capital preservation for emergency funds and short-term cash deployment.',
     subCategories: [
-      'Liquid Funds — 7-day to 91-day paper for surplus operational cash',
-      'Overnight Funds — 1-day maturity paper for zero credit and interest rate risk',
-      'Ultra Short Duration Funds — 3 to 6 months parking with convenient withdrawal',
+      'Liquid Funds: 7-day to 91-day paper for surplus operational cash',
+      'Overnight Funds: 1-day maturity paper for zero credit and interest rate risk',
+      'Ultra Short Duration Funds: 3 to 6 months parking with convenient withdrawal',
     ],
   },
 ];
@@ -77,7 +77,7 @@ const steps = [
 
   <section class="mx-auto max-w-6xl px-4 sm:px-6 pb-14 sm:pb-20 grid grid-cols-1 lg:grid-cols-2 gap-6">
     {assetClasses.map((cls) => (
-      <SectionCard title={cls.title}>
+      <SectionCard title={cls.title} as="h2">
         <div class="space-y-3">
           <div class="flex flex-wrap gap-4 text-xs text-slate-500">
             <span><strong class="text-slate-700">Horizon:</strong> {cls.horizon}</span>

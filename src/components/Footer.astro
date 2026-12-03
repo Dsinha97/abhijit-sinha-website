@@ -26,11 +26,11 @@ const itemClass = 'hover:text-white transition-colors min-h-[44px] inline-flex i
     </p>
 
     {/* The logo wall itself lives on /disclosures, directly under the
-        commission table it qualifies — fourteen tiles is a page section, not a
+        commission table it qualifies — eighteen tiles is a page section, not a
         footer block. The non-endorsement wording travels with the claim, so it
         stays here too. */}
-    <p class="text-xs text-slate-500 max-w-3xl">
-      Empanelled with {empanelledAmcs.length} Asset Management Companies —{' '}
+    <p class="text-xs text-slate-400 max-w-3xl">
+      Empanelled with {empanelledAmcs.length} Asset Management Companies:{' '}
       <a href={url('disclosures')} class="underline underline-offset-2 hover:text-slate-300"
         >see the full list on Disclosures</a
       >. Empanelment is a distribution arrangement and does not constitute a recommendation of any
@@ -42,7 +42,7 @@ const itemClass = 'hover:text-white transition-colors min-h-[44px] inline-flex i
         carries the full postal address, which is long enough that a
         `sm:flex-row` split leaves it wrapping onto two lines and crowding the
         contact links beside it. */}
-    <div class="border-t border-slate-700 pt-6 text-xs text-slate-500 flex flex-col gap-2">
+    <div class="border-t border-slate-700 pt-6 text-xs text-slate-400 flex flex-col gap-2">
       <p>
         &copy; {year} {distributor.name}. All rights reserved.
         <span aria-hidden="true" class="text-slate-600">|</span>
@@ -54,9 +54,9 @@ const itemClass = 'hover:text-white transition-colors min-h-[44px] inline-flex i
           non-wrapping addition here is exactly how the mobile
           horizontal-scroll bug got in (docs/wiki/mobile-viewport-pitfalls.md). */}
       <p class="flex flex-wrap items-center gap-x-2">
-        <a href={`mailto:${distributor.email}`} class="hover:text-white">{distributor.email}</a>
+        <a href={`mailto:${distributor.email}`} class="hover:text-white inline-flex min-h-[44px] items-center">{distributor.email}</a>
         <span aria-hidden="true" class="text-slate-600">|</span>
-        <a href={distributor.phoneHref} class="hover:text-white">{distributor.phone}</a>
+        <a href={distributor.phoneHref} class="hover:text-white inline-flex min-h-[44px] items-center">{distributor.phone}</a>
         <span aria-hidden="true" class="text-slate-600">|</span>
         <a
           href={googleBusiness.profileUrl}
@@ -65,7 +65,7 @@ const itemClass = 'hover:text-white transition-colors min-h-[44px] inline-flex i
           aria-label="View the Google Business Profile (opens in a new tab)"
           data-track="resource"
           data-track-label="Google Business Profile — footer"
-          class="hover:text-white"
+          class="hover:text-white inline-flex min-h-[44px] items-center"
         >
           View on Google
         </a>
