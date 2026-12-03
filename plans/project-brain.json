@@ -1,8 +1,8 @@
 {
-  "wiki_dir": "wiki",
+  "wiki_dir": "docs/wiki",
   "sources_dir": "sources",
   "log": "docs/wiki/log.md",
-  "decisions_dir": "plans/Decisions",
+  "decisions_dir": "plans-private/Decisions",
   "gotchas_dir": "",
   "private_dirs": [
     "Important Docs",
