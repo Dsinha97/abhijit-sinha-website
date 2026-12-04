@@ -7,7 +7,9 @@ export const distributor = {
   name: 'Abhijit Sinha',
   arn: 'ARN-367596',
   euin: 'E703717',
-  certification: 'NISM Series V-A Certified',
+  // V-D (Specialized Investment Fund Distributors) added 2026-12-04 from
+  // Important Docs/NISM Cert V-D.pdf: passed 20 Nov 2026, valid to 19 Nov 2029.
+  certification: 'NISM Series V-A and V-D Certified',
   officeCity: 'Navi Mumbai',
   // Postal address exactly as published on the Google Business Profile
   // (googleBusiness below). NAP — name, address, phone — consistency is what
