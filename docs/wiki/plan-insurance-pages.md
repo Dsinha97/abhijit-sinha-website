@@ -39,19 +39,34 @@ Status: **plan only; most blockers answered 2026-12-07 (see "Answers received").
 
 Brochures on file in `Important Docs/Insurance/`: two official CARE brochures (Ultimate Care, Care Supreme, with disclaimer, UIN and IRDAI registration) and two without an insurer disclaimer (Secure Plus premium table, Secure Child benefits image). Prefer the first two; none for Kotak yet. Product features and discounts in the brochures must not be presented as recommendations. The footer line for each insurer's registration is "Insurance is the subject matter of solicitation".
 
+Kotak item to feature (sent by Abhijit 2026-12-07, **not yet confirmed as the one he wants**): Kotak e-Term, a non-participating, non-linked individual pure-risk term plan, on `kotaklife.com/term-insurance/kotak-e-term`. The page links Kotak's own brochure PDF and a product presentation (not opened). Link the insurer-hosted brochure, not the "Buy Online" flow, which bypasses the agent. Do not copy the page's headline claims (cover at a per-day price, claim settlement ratio, online discount): they are the premium and claim-ratio figures this plan rules out.
+
+Second Kotak item (sent by Abhijit 2026-12-07, also **unconfirmed**): Kotak Signature Term Plan, a non-participating, non-linked individual pure-risk term plan with cover starting at a higher sum assured, cover up to age 85, a special exit benefit and optional accident, disability and critical illness riders, on `kotaklife.com/term-insurance/kotak-signature-term-plan`. Same rules: link Kotak's own brochure, not the Buy Online flow, and do not copy its worked premium example, the discounts (female life, salaried) or its marketing language.
+
+Two Kotak ULIPs (sent by Abhijit 2026-12-07), **do not publish until Abhijit confirms he is permitted to sell unit-linked products and wants them on this site**: Kotak e-Invest Plus (`kotaklife.com/ulip-plans/kotak-e-invest-plus`) and Kotak T-ULIP Nxt (`kotaklife.com/ulip-plans/kotak-t-ulip-nxt`). Both are non-participating unit-linked life insurance savings products where the investment risk is borne by the policyholder, with no withdrawal or surrender in the first five years; each page links an insurer brochure and a product presentation (not opened). A ULIP is an insurance product regulated by IRDAI, not a mutual fund regulated by SEBI, so any page must say that plainly and carry the statutory ULIP risk wording, and must not sit beside the AMFI mutual fund content as if it were one. Do not copy NAVs, fund returns against benchmarks, the 8% / 4% illustrations, the tax-saving claim, or goal-based pitch language ("dream home", "retirement"). Link the insurer's own brochure, not Buy Online. Unconfirmed: whether his appointment and IC38 certificate cover unit-linked products.
+
+Fifth Kotak item (sent by Abhijit 2026-12-07, **unconfirmed, medium risk**): Kotak Variable Index Annuity Plan (`kotaklife.com/retirement-and-pension-plans/kotak-variable-index-linked-annuity-plan`), a non-participating, non-linked general annuity with immediate and deferred options (deferment 5 to 25 years) and an optional variable annuity linked to the NIFTY 50, so it carries market risk although labelled non-linked; keep both facts together in any description. Do not copy its "who should consider" suitability language, annuity rates or the marketing text. Link the insurer's own brochure, not Buy Online. Unconfirmed: whether his appointment covers annuity products.
+
 Still needed from Abhijit: which brochures to upload, any Kotak brochures, and a copy of the written permission.
 
 ## Proposed information architecture (once unblocked)
 
-- New route `/insurance` (nav entry via `nav` in `site.ts`): who it is for, what is offered, how a conversation works, plain-language glossary. No premium quotes, no "best plan", no claim-settlement ratios.
+- **Three pages (Abhijit's structure, 2026-12-07):** `/insurance` is the root (shared basics, insurance vs mutual funds, how a conversation works, a door to each product page); `/health-insurance` covers Care Health; `/life-insurance` covers Kotak Life term plans. The product pages sit at the top level, not under `/insurance/`, with a small "Insurance > Health insurance" line and links back and across. One header nav item, **Insurance**, after Solutions (no dropdown); the footer links get Insurance too. No premium quotes, no "best plan", no claim-settlement ratios. Draft copy for all three is kept locally, not in the repo.
 - `site.ts` gains an `insurance` block: insurer name, agent/planner code, licence number, validity, grievance link. Codes are display identifiers, so they sit with the other regulatory identifiers and follow the same "never edit without a new value from Abhijit" rule.
-- A second regulated-activity disclosure, kept apart from the AMFI block: "Insurance is the subject matter of solicitation. Insurance is a separate activity from mutual fund distribution." Footer gets the IRDAI line next to the existing SEBI/AMFI statutory text, in `Footer.astro` for every page.
+- A second regulated-activity disclosure, kept apart from the AMFI block: "Insurance is the subject matter of solicitation. Insurance is a separate activity from mutual fund distribution." Footer gets the insurance line next to the existing SEBI/AMFI statutory text, **on every page (decided 2026-12-07)**; the mutual fund risk warning and Regular Plans notice are unchanged, in `Footer.astro` for every page.
 - `/disclosures` gets an insurance section (appointment, licence, no commission claims). Commission scale for insurance is disclosed **on request** per the code of conduct; do not publish rates.
 - Home page: one calm card under Solutions, not a hero. Mutual funds stay the primary offer.
 - Contact form: add a topic option only. No health data, age, pre-existing conditions or policy numbers through the form (same reasoning as the removed folio field; health data is sensitive personal data under DPDP). Collect over phone/WhatsApp.
 - Privacy Policy and Terms: add an insurance paragraph; update the "what we do" wording that currently says mutual fund distributor only.
 - JSON-LD: leave `FinancialService` as is. Do not add `InsuranceAgency` until the licence number is public on the page.
 - CSP/analytics: no third-party embeds; insurer links are plain anchors.
+
+## Call with Abhijit and new documents (2026-12-07)
+
+- **Logos:** Abhijit has a **verbal** confirmation from both insurers about using their logos. The CARE appointment letter requires **written** approval, so logos stay off the site until one line from each insurer (WhatsApp or email is enough) is on file. Until then pages name the insurer in plain text.
+- **New Care document, "Secure for Child" deck (33 slides):** an insurer-internal sales training deck, every slide marked "Internal Training and circulation". It leans on road-accident fear and sets out underwriting rules. **Not for the site and not to be forwarded**; the brochure permission is unlikely to cover it.
+- **Kotak grievance redressal policy PDF:** saved locally; link Kotak's own copy rather than republishing.
+- **Scope of the first version:** Care health and Kotak term plans only; ULIPs and annuities stay out until his permission to sell them is confirmed.
 
 ## Order of work
 
