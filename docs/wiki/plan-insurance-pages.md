@@ -5,9 +5,9 @@ metadata:
   type: project
 ---
 
-# Insurance distribution pages — plan (2026-12-03, not built)
+# Insurance distribution pages — plan (2026-12-03, updated 2026-12-07, not built)
 
-Status: **plan only.** Nothing here is built because several facts the pages would assert are not yet confirmed. Sources: Abhijit's forwarded emails of 2026-12-03 and `Important Docs/Insurance/`.
+Status: **plan only; most blockers answered 2026-12-07 (see "Answers received").** Nothing here is built because several facts the pages would assert are not yet confirmed. Sources: Abhijit's forwarded emails of 2026-12-03 and `Important Docs/Insurance/`.
 
 ## What the documents actually say
 
@@ -26,6 +26,21 @@ Status: **plan only.** Nothing here is built because several facts the pages wou
 5. **Insurer grievance contacts** for each insurer (the footer needs insurance grievance and IRDAI Bima Bharosa details, as it already has for SEBI/AMFI).
 6. **Comparison rule.** CARE's code of conduct says to advise impartially across insurers he represents. If he sells both, the page needs a neutral "compare" frame, not a lead product.
 
+## Answers received (2026-12-07)
+
+| # | Question | Answer | Source |
+| --- | --- | --- | --- |
+| 1 | Written approval for insurer names/logos | Abhijit says both insurers gave **written permission to use their brochures** and he will say which to upload. Whether it also covers insurer names or logos in our own copy is **not confirmed**; the CARE letter requires written approval for both. Copy of the permission requested. | Abhijit, WhatsApp |
+| 2 | What "Kotak" means | **Life** insurance (Kotak Mahindra Life), appointed 29 Oct 2026. Not health. | Kotak ID card and letter |
+| 3 | IRDAI licence number and validity | Abhijit says there is **no separate IRDAI agent licence**; the insurer's appointment letter and ID card are the authority. Show the insurer and appointment, not a licence number. Assumption on IRDAI rules: confirm before publishing any licence-related line. | Abhijit, WhatsApp |
+| 4 | Licence scope for standalone health | Still **unconfirmed**. Kotak (life) is consistent with IC38. CARE health scope not addressed. | open |
+| 5 | Insurer grievance contacts | **Found.** Link to each insurer's own grievance page rather than copying numbers. Kotak Life: toll-free helpline, WhatsApp, complaint form, then Grievance Manager, Grievance Redressal Officer and Internal Ombudsman (14 days each), then Insurance Ombudsman and IRDAI Bima Bharosa. Care Health: toll-free helpline, email, WhatsApp, three escalation levels ending at the Grievance Redressal Officer and Internal Ombudsman, then IRDAI and the external Ombudsman. Both PDFs of named officers were not opened. | insurer websites |
+| 6 | Comparison rule | Unchanged: needs a neutral frame. | open |
+
+Brochures on file in `Important Docs/Insurance/`: two official CARE brochures (Ultimate Care, Care Supreme, with disclaimer, UIN and IRDAI registration) and two without an insurer disclaimer (Secure Plus premium table, Secure Child benefits image). Prefer the first two; none for Kotak yet. Product features and discounts in the brochures must not be presented as recommendations. The footer line for each insurer's registration is "Insurance is the subject matter of solicitation".
+
+Still needed from Abhijit: which brochures to upload, any Kotak brochures, and a copy of the written permission.
+
 ## Proposed information architecture (once unblocked)
 
 - New route `/insurance` (nav entry via `nav` in `site.ts`): who it is for, what is offered, how a conversation works, plain-language glossary. No premium quotes, no "best plan", no claim-settlement ratios.
@@ -40,7 +55,7 @@ Status: **plan only.** Nothing here is built because several facts the pages wou
 
 ## Order of work
 
-1. Get answers 1–5 above.
+1. Get the remaining items above (brochure choice, Kotak brochures, copy of permission, health-licence scope).
 2. Draft copy; run `compliance-check`.
 3. Add `site.ts` data, then `/insurance`, footer line, disclosures section.
 4. Privacy/Terms edit, wiki ingest, `ship-check`.
