@@ -41,6 +41,8 @@ Brochures on file in `Important Docs/Insurance/`: two official CARE brochures (U
 
 Kotak item to feature (sent by Abhijit 2026-12-07, **not yet confirmed as the one he wants**): Kotak e-Term, a non-participating, non-linked individual pure-risk term plan, on `kotaklife.com/term-insurance/kotak-e-term`. The page links Kotak's own brochure PDF and a product presentation (not opened). Link the insurer-hosted brochure, not the "Buy Online" flow, which bypasses the agent. Do not copy the page's headline claims (cover at a per-day price, claim settlement ratio, online discount): they are the premium and claim-ratio figures this plan rules out.
 
+Second Kotak item (sent by Abhijit 2026-12-07, also **unconfirmed**): Kotak Signature Term Plan, a non-participating, non-linked individual pure-risk term plan with cover starting at a higher sum assured, cover up to age 85, a special exit benefit and optional accident, disability and critical illness riders, on `kotaklife.com/term-insurance/kotak-signature-term-plan`. Same rules: link Kotak's own brochure, not the Buy Online flow, and do not copy its worked premium example, the discounts (female life, salaried) or its marketing language.
+
 Still needed from Abhijit: which brochures to upload, any Kotak brochures, and a copy of the written permission.
 
 ## Proposed information architecture (once unblocked)
