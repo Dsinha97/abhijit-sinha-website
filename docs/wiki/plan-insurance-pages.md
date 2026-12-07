@@ -51,15 +51,22 @@ Still needed from Abhijit: which brochures to upload, any Kotak brochures, and a
 
 ## Proposed information architecture (once unblocked)
 
-- New route `/insurance` (nav entry via `nav` in `site.ts`): who it is for, what is offered, how a conversation works, plain-language glossary. No premium quotes, no "best plan", no claim-settlement ratios.
+- **Three pages (Abhijit's structure, 2026-12-07):** `/insurance` is the root (shared basics, insurance vs mutual funds, how a conversation works, a door to each product page); `/health-insurance` covers Care Health; `/life-insurance` covers Kotak Life term plans. The product pages sit at the top level, not under `/insurance/`, with a small "Insurance > Health insurance" line and links back and across. One header nav item, **Insurance**, after Solutions (no dropdown); the footer links get Insurance too. No premium quotes, no "best plan", no claim-settlement ratios. Draft copy for all three is kept locally, not in the repo.
 - `site.ts` gains an `insurance` block: insurer name, agent/planner code, licence number, validity, grievance link. Codes are display identifiers, so they sit with the other regulatory identifiers and follow the same "never edit without a new value from Abhijit" rule.
-- A second regulated-activity disclosure, kept apart from the AMFI block: "Insurance is the subject matter of solicitation. Insurance is a separate activity from mutual fund distribution." Footer gets the IRDAI line next to the existing SEBI/AMFI statutory text, in `Footer.astro` for every page.
+- A second regulated-activity disclosure, kept apart from the AMFI block: "Insurance is the subject matter of solicitation. Insurance is a separate activity from mutual fund distribution." Footer gets the insurance line next to the existing SEBI/AMFI statutory text, **on every page (decided 2026-12-07)**; the mutual fund risk warning and Regular Plans notice are unchanged, in `Footer.astro` for every page.
 - `/disclosures` gets an insurance section (appointment, licence, no commission claims). Commission scale for insurance is disclosed **on request** per the code of conduct; do not publish rates.
 - Home page: one calm card under Solutions, not a hero. Mutual funds stay the primary offer.
 - Contact form: add a topic option only. No health data, age, pre-existing conditions or policy numbers through the form (same reasoning as the removed folio field; health data is sensitive personal data under DPDP). Collect over phone/WhatsApp.
 - Privacy Policy and Terms: add an insurance paragraph; update the "what we do" wording that currently says mutual fund distributor only.
 - JSON-LD: leave `FinancialService` as is. Do not add `InsuranceAgency` until the licence number is public on the page.
 - CSP/analytics: no third-party embeds; insurer links are plain anchors.
+
+## Call with Abhijit and new documents (2026-12-07)
+
+- **Logos:** Abhijit has a **verbal** confirmation from both insurers about using their logos. The CARE appointment letter requires **written** approval, so logos stay off the site until one line from each insurer (WhatsApp or email is enough) is on file. Until then pages name the insurer in plain text.
+- **New Care document, "Secure for Child" deck (33 slides):** an insurer-internal sales training deck, every slide marked "Internal Training and circulation". It leans on road-accident fear and sets out underwriting rules. **Not for the site and not to be forwarded**; the brochure permission is unlikely to cover it.
+- **Kotak grievance redressal policy PDF:** saved locally; link Kotak's own copy rather than republishing.
+- **Scope of the first version:** Care health and Kotak term plans only; ULIPs and annuities stay out until his permission to sell them is confirmed.
 
 ## Order of work
 
