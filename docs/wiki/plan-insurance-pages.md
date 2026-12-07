@@ -39,6 +39,8 @@ Status: **plan only; most blockers answered 2026-12-07 (see "Answers received").
 
 Brochures on file in `Important Docs/Insurance/`: two official CARE brochures (Ultimate Care, Care Supreme, with disclaimer, UIN and IRDAI registration) and two without an insurer disclaimer (Secure Plus premium table, Secure Child benefits image). Prefer the first two; none for Kotak yet. Product features and discounts in the brochures must not be presented as recommendations. The footer line for each insurer's registration is "Insurance is the subject matter of solicitation".
 
+Kotak item to feature (sent by Abhijit 2026-12-07, **not yet confirmed as the one he wants**): Kotak e-Term, a non-participating, non-linked individual pure-risk term plan, on `kotaklife.com/term-insurance/kotak-e-term`. The page links Kotak's own brochure PDF and a product presentation (not opened). Link the insurer-hosted brochure, not the "Buy Online" flow, which bypasses the agent. Do not copy the page's headline claims (cover at a per-day price, claim settlement ratio, online discount): they are the premium and claim-ratio figures this plan rules out.
+
 Still needed from Abhijit: which brochures to upload, any Kotak brochures, and a copy of the written permission.
 
 ## Proposed information architecture (once unblocked)
