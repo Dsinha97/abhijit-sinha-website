@@ -47,7 +47,14 @@ Two Kotak ULIPs (sent by Abhijit 2026-12-07), **do not publish until Abhijit con
 
 Fifth Kotak item (sent by Abhijit 2026-12-07, **unconfirmed, medium risk**): Kotak Variable Index Annuity Plan (`kotaklife.com/retirement-and-pension-plans/kotak-variable-index-linked-annuity-plan`), a non-participating, non-linked general annuity with immediate and deferred options (deferment 5 to 25 years) and an optional variable annuity linked to the NIFTY 50, so it carries market risk although labelled non-linked; keep both facts together in any description. Do not copy its "who should consider" suitability language, annuity rates or the marketing text. Link the insurer's own brochure, not Buy Online. Unconfirmed: whether his appointment covers annuity products.
 
-Still needed from Abhijit: which brochures to upload, any Kotak brochures, and a copy of the written permission.
+## Display list and Care brochure set (2026-12-08)
+
+- **Abhijit's display list** (`Insurance Products to be displayed.docx`, "some of the products"): Life = the five Kotak items already recorded above (e-Term, Signature Term, e-Invest Plus, T-ULIP Nxt, Variable Index Linked Annuity), each as an insurer URL; Health = Ultimate Care and Care Supreme, "product details attached". This confirms he wants these listed, but it does **not** answer whether his appointment covers unit-linked or annuity products, so the ULIPs and the annuity stay out of the first version. Scope is unchanged: Care health plus Kotak term plans.
+- **Care PDFs now on file** (`Important Docs/Insurance/`, local only): brochure, product-benefits sheet and Customer Information Sheet for Care Supreme and Ultimate Care; brochure and product-benefits for Ultimate Care Senior (its Customer Information Sheet is listed but missing). Ultimate Care Senior is not on his display list, so whether it goes on the site is unconfirmed. Care Supreme's brochure carries "Insurance is a subject matter of solicitation" and the UIN; the page should link Care's own brochure.
+- **Do not copy** from these brochures: premium payback, "unlimited" bonus, Loyalty Boost, wellness and welcome discounts (up to 30%), "Best Claim Settlement Company" and "Smart Insurer" award lines, zone rate cards, "future of health insurance" language. Any plan description must keep the co-payments, sub-limits and waiting periods the brochures state beside the benefits, not drop them.
+- Still open: health-licence scope, neutral comparison frame, written logo approval.
+
+Still needed from Abhijit: which brochures to upload, any Kotak brochures, a copy of the written permission, and the missing Ultimate Care Senior Customer Information Sheet if that plan is wanted.
 
 ## Proposed information architecture (once unblocked)
 
