@@ -56,7 +56,23 @@ Fifth Kotak item (sent by Abhijit 2026-12-07, **unconfirmed, medium risk**): Kot
 - Message to Abhijit drafted (not sent here): ULIP and annuity scope, Ultimate Care Senior, health-licence scope, Kotak links, logo and brochure permission.
 - Still open: health-licence scope, whether his appointment covers ULIPs and annuities, Ultimate Care Senior, and the written logo and brochure permission.
 
-Still needed from Abhijit: which brochures to upload, any Kotak brochures, a copy of the written permission, and the missing Ultimate Care Senior Customer Information Sheet if that plan is wanted.
+## Abhijit's reply and Kotak brochure links (2026-12-08)
+
+- **Scope:** Abhijit says he **can sell any product of both companies**. That lifts the appointment-scope block on the Kotak ULIPs and the annuity, and covers CARE standalone health in his words (still not in writing from CARE). The ULIP rules stand: not beside the AMFI mutual fund content, statutory ULIP risk wording, plain "IRDAI, not SEBI" line, no NAVs, returns or illustrations. The annuity keeps its NIFTY 50 market-risk note.
+- **Kotak permission found** (his forward of 2026-12-04, "Putting the logo and some product details on my website"): he asked a Kotak Life Wealth contact to approve the logo and some product details from standard published brochures. The reply says it is fine "as per Company Complains" (read: compliance) and "you can add **product names and brochure details**". It is an informal reply from a sales contact. It clearly covers names and brochure details; it does **not** clearly cover the logo. Abhijit offers to send Kotak a link to our page for confirmation: do that before launch.
+- **CARE permission found, but thin** (his forward of 2026-12-04, "Agent Registration successful || Review Form-1B"): on 3 Dec Abhijit asked CARE to approve the logo and some products on the site, using standard published brochures. A CARE contact replied that he is a Care Health Insurance partner and "you can use the **one pager of care products**" as needed. That most likely means the one-page product images in `Important Docs/Insurance/`. It does **not** mention the logo, the name or the full brochures, and it is not the written approval CARE's appointment letter requires. Earlier note that none was found was wrong. Ask CARE for one explicit line covering logo, name and linking Care brochures, or send them our draft page for confirmation.
+- **Problem:** Kotak product pages push "Buy Online" / "apply online", which bypasses the agent. **Decision (Claude, pending acknowledgement):** link each plan's insurer-hosted **brochure PDF**, not the product page. This replaces the earlier "link the product page" note above. Verified live (HTTP 200, `application/pdf`) on 2026-12-08, all under `https://www.kotaklife.com/assets/images/uploads/insurance-plans/`:
+  - e-Term: `Kotak-e-Term-Plan-Brochure.pdf`
+  - Signature Term: `Kotak_Signature_Term_Plan_Brochure.pdf`
+  - e-Invest Plus: `kotak-e-invest-plus-UIN-107L137V02-brochure.pdf`
+  - T-ULIP Nxt: `Kotak_T-ULIP_NXT_Brochure.pdf`
+  - Variable Index Linked Annuity: `kotak-variable-index-linked-annuity-plan-brochure.pdf`
+
+  Each product page also has a "Presentation" PDF; not linked. Kotak could rename files, so re-check before launch. Follow-up question for Kotak: agent-tagged links that credit Abhijit.
+- **Ultimate Care Senior (Abhijit, 2026-12-08):** he sent the plan's page on careinsurance.com, so it is wanted. He thinks CARE put the wrong file on the site. Checked: the Senior page's brochure and product-benefits links are Senior files, but its Customer Information Sheet link is the standard **Ultimate Care** sheet (`ultimate-care---customer-information-sheet.pdf`, UIN `CHIHLIP26058V022526`), not a Senior one. A separate Senior sheet could not be ruled out from CARE's site. The missing sheet is therefore CARE's error, not ours: do not present the Ultimate Care sheet as Senior's, and link the Senior brochure and product-benefits files only until CARE supplies the right sheet.
+- Still open: CARE written permission and logo line, Kotak logo confirmation, health-licence scope in writing, a correct Ultimate Care Senior Customer Information Sheet from CARE.
+
+Still needed from Abhijit: a copy of the written permission and the explicit CARE and Kotak logo lines. Brochure choice is settled (Kotak brochure PDFs linked from kotaklife.com; Care brochures on file).
 
 ## Proposed information architecture (once unblocked)
 
