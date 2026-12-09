@@ -91,10 +91,14 @@ Read-only subagents in `.claude/agents/`: `wiki-retriever`, `history-retriever`,
 `planner`. `/plan-build` runs the three retrievers in parallel, hands their results to the planner, and the
 main session executes its plan. After the planner, run `worker` per ticket and `reviewer` after every
 worker; coding briefs may go to Antigravity. A reviewer runs `compliance-check` on any ticket that touches
-copy or `src/`. Agents never push, open a PR or merge: a merge to `main` deploys. Agents other than Claude never edit
-`src/data/site.ts`, `Footer.astro`, `vercel.json`, `supabase/**`, `.env*`, `.github/`, `.claude/`, `docs/` or
-`CLAUDE.md`, never write copy, disclosure or legal text, and never open `.env*`, `Important Docs/` or
-`plans-private/` (a Gemini-model agent opens only the one brief its prompt names). The root `AGENTS.md` is
+copy or `src/`. Agents never push, open a PR or merge: a merge to `main` deploys.
+Claude and Antigravity (Gemini model) are **co-equal** (`agent_model: equal`): same file access, either may
+orchestrate a session, edit any file including `src/data/site.ts`, `Footer.astro`, `vercel.json`, `supabase/**`,
+`docs/` and `CLAUDE.md`, and write copy, wiki text and decision candidates. Before editing, claim it with
+`python tools/claims.py claim <agent> "<what>"` and release it after. Copy and `src/` changes are reviewed by
+the other agent with `compliance-check` and by the user before any PR. No agent changes a compliance-locked
+identifier without a value from the user, and none opens `.env*`, `Important Docs/`, or any key or token. A
+Gemini-model agent opens `plans-private/` only by an explicit path in its prompt. The root `AGENTS.md` is
 gitignored here (machine-local); it carries the fuller multi-agent rules, but a clone sees only this section.
 
 ## Decisions and learning
