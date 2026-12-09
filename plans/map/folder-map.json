@@ -55,13 +55,13 @@
    "kind": "other",
    "git": "tracked",
    "files": {
-    "text": 16,
+    "text": 17,
     "docs": 0,
     "media": 0,
     "other": 1
    },
    "formats": [
-    ".md 11",
+    ".md 12",
     ".json 3",
     ".cjs 1",
     ".mjs 1",
@@ -154,6 +154,26 @@
    "aliases": []
   },
   {
+   "path": "GEMINI.md",
+   "type": "file",
+   "kind": "file",
+   "git": "tracked",
+   "files": {
+    "text": 1,
+    "docs": 0,
+    "media": 0,
+    "other": 0
+   },
+   "formats": [
+    ".md 1"
+   ],
+   "status": "unknown",
+   "reader": "Read",
+   "ingested": "-",
+   "description": "",
+   "aliases": []
+  },
+  {
    "path": "Images",
    "type": "folder",
    "kind": "other",
@@ -161,12 +181,12 @@
    "files": {
     "text": 1,
     "docs": 1,
-    "media": 22,
+    "media": 25,
     "other": 0
    },
    "formats": [
-    ".png 16",
-    ".jpeg 2",
+    ".png 17",
+    ".jpeg 4",
     ".jpg 2",
     ".webp 2",
     ".pdf 1"
@@ -263,14 +283,14 @@
    "kind": "other",
    "git": "ignored",
    "files": {
-    "text": 42,
+    "text": 41,
     "docs": 0,
-    "media": 29,
+    "media": 31,
     "other": 0
    },
    "formats": [
-    ".js 21",
-    ".png 20",
+    ".png 22",
+    ".js 20",
     ".html 16",
     ".jpg 7",
     ".css 2"
@@ -347,16 +367,38 @@
    "path": "plans",
    "type": "folder",
    "kind": "plan",
-   "git": "untracked",
+   "git": "tracked",
    "files": {
-    "text": 4,
+    "text": 16,
     "docs": 0,
     "media": 0,
     "other": 0
    },
    "formats": [
-    ".json 3",
-    ".md 1"
+    ".md 10",
+    ".json 4",
+    ".txt 2"
+   ],
+   "status": "unknown",
+   "reader": "Read",
+   "ingested": "-",
+   "description": "",
+   "aliases": []
+  },
+  {
+   "path": "plans/agents",
+   "type": "folder",
+   "kind": "plan",
+   "git": "ignored",
+   "files": {
+    "text": 11,
+    "docs": 0,
+    "media": 0,
+    "other": 0
+   },
+   "formats": [
+    ".md 9",
+    ".txt 2"
    ],
    "status": "unknown",
    "reader": "Read",
@@ -368,7 +410,7 @@
    "path": "plans/map",
    "type": "folder",
    "kind": "plan",
-   "git": "untracked",
+   "git": "tracked",
    "files": {
     "text": 3,
     "docs": 0,
@@ -391,16 +433,15 @@
    "kind": "other",
    "git": "tracked",
    "files": {
-    "text": 2,
+    "text": 1,
     "docs": 0,
-    "media": 29,
+    "media": 31,
     "other": 0
    },
    "formats": [
-    ".png 20",
+    ".png 22",
     ".jpg 7",
     ".jpeg 2",
-    ".js 1",
     ".txt 1"
    ],
    "status": "unknown",
@@ -501,15 +542,15 @@
    "path": "tools",
    "type": "folder",
    "kind": "tool",
-   "git": "untracked",
+   "git": "tracked",
    "files": {
-    "text": 3,
+    "text": 6,
     "docs": 0,
     "media": 0,
     "other": 0
    },
    "formats": [
-    ".py 3"
+    ".py 6"
    ],
    "status": "unknown",
    "reader": "Read",
