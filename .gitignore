@@ -78,3 +78,4 @@ __pycache__/
 # project-brain agent claims, briefs and handoffs (repo is public)
 plans/agents/
 plans/Decisions/private/
+tools/pb.py
