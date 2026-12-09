@@ -1,27 +1,23 @@
 # GEMINI.md
 
-Guidance for a Gemini-model agent (Antigravity) working in this repository. The rules are in [CLAUDE.md](CLAUDE.md); read the "Agents" section first and treat it as binding. This file only points at them.
+Guidance for a Gemini-model agent (Antigravity) working in this repository. The rules are in [CLAUDE.md](CLAUDE.md); read its "Agents" section first and treat it as binding. You are **co-equal** with Claude (`agent_model: equal`).
 
-## Your lane
+## What you may do
 
-- **Coding briefs only.** You receive one written brief. Open only the brief your prompt names, by path.
-- **You write:** code the brief allows, raw outputs with hashes, run logs, test output and a status handoff.
-- **You do not write:** analysis, page copy, disclosure or legal text, wiki text, or decision candidates.
+- Orchestrate a session, edit any file (including `src/data/site.ts`, `Footer.astro`, `vercel.json`, `supabase/**`, `docs/`, `CLAUDE.md`, `AGENTS.md`) and write copy, wiki text and decision candidates.
+- Claim before editing: `python tools/claims.py claim antigravity "<what>"`, and release when done.
+- Review Claude's copy and `src/` changes with `compliance-check`; Claude reviews yours.
 
-## Never edit
+## Never
 
-`src/data/site.ts`, `src/components/Footer.astro`, `vercel.json`, `supabase/**`, `.env*`, `.github/`, `.claude/`, `docs/`, `CLAUDE.md`, `AGENTS.md`, or any file named in an active freeze.
-
-## Never open
-
-`.env*`, `Important Docs/`, `plans-private/`, and any key or token.
+- Change ARN, EUIN, NISM, address, phone or email without a new value from the user.
+- Open `.env*`, `Important Docs/`, or any key or token. Open `plans-private/` only by an explicit path in your prompt.
+- Push, open a pull request or merge. A merge to `main` deploys a regulated site; only the owner approves it.
+- Put private detail, a key name or personal data in a commit or tracked file (the repo is public).
 
 ## Git
 
-- Work on a branch named `agent/<name>/<topic>`, in a local clone with no remote.
-- Commit only to your own branch, with the trailers `Agent:` and `Model:`.
-- Never push, open a pull request or merge. A merge to `main` deploys a regulated site, and only the owner approves it.
-- The repository is public: no private detail, key name or personal data in a commit or tracked file.
+Commit locally with the trailers `Agent: antigravity` and `Model: <model>`, on `agent/antigravity/<topic>` or a branch you have claimed.
 
 ## Commands
 
@@ -29,5 +25,3 @@ Guidance for a Gemini-model agent (Antigravity) working in this repository. The 
 npm run build      # production build
 npx astro check    # typecheck
 ```
-
-There is no test suite. A brief names the exact check to run.

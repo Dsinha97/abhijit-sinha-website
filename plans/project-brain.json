@@ -9,5 +9,5 @@
     "plans-private"
   ],
   "public_repo": true,
-  "agent_model": "hierarchical"
+  "agent_model": "equal"
 }
