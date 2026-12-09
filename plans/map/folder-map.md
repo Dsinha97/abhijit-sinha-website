@@ -25,28 +25,30 @@
 |---|---|---|---|---|---|
 | [.agents](../../.agents/) | other (unknown) | ignored | 1 / 0 / 0 / 0 | - | (description needed) |
 | [.astro](../../.astro/) | other (unknown) | ignored | 6 / 0 / 0 / 0 | - | (description needed) |
-| [.claude](../../.claude/) | other (unknown) | tracked | 16 / 0 / 0 / 1 | - | (description needed) |
+| [.claude](../../.claude/) | other (unknown) | tracked | 17 / 0 / 0 / 1 | - | (description needed) |
 | [.gitignore](../../.gitignore) | file (unknown) | tracked | 0 / 0 / 0 / 1 | - | (description needed) |
 | [.obsidian](../../.obsidian/) | other (unknown) | ignored | 5 / 0 / 0 / 0 | - | (description needed) |
 | [AGENTS.md](../../AGENTS.md) | file (unknown) | ignored | 1 / 0 / 0 / 0 | - | (description needed) |
 | [CLAUDE.md](../../CLAUDE.md) | file (unknown) | tracked | 1 / 0 / 0 / 0 | - | (description needed) |
-| [Images](../../Images/) | other (unknown) | tracked | 1 / 1 / 22 / 0 | - | (description needed) |
+| [GEMINI.md](../../GEMINI.md) | file (unknown) | tracked | 1 / 0 / 0 / 0 | - | (description needed) |
+| [Images](../../Images/) | other (unknown) | tracked | 1 / 1 / 25 / 0 | - | (description needed) |
 | [LICENSE](../../LICENSE) | file (unknown) | tracked | 0 / 0 / 0 / 1 | - | (description needed) |
 | [README.md](../../README.md) | file (unknown) | tracked | 1 / 0 / 0 / 0 | - | (description needed) |
 | [SECURITY.md](../../SECURITY.md) | file (unknown) | tracked | 1 / 0 / 0 / 0 | - | (description needed) |
 | [astro.config.mjs](../../astro.config.mjs) | file (unknown) | tracked | 1 / 0 / 0 / 0 | - | (description needed) |
-| [dist](../../dist/) | other (unknown) | ignored | 42 / 0 / 29 / 0 | - | (description needed) |
+| [dist](../../dist/) | other (unknown) | ignored | 41 / 0 / 31 / 0 | - | (description needed) |
 | [docs](../../docs/) | other (unknown) | tracked | 46 / 0 / 0 / 1 | - | (description needed) |
 | [package-lock.json](../../package-lock.json) | file (unknown) | tracked | 1 / 0 / 0 / 0 | - | (description needed) |
 | [package.json](../../package.json) | file (unknown) | tracked | 1 / 0 / 0 / 0 | - | (description needed) |
-| [plans](../../plans/) | plan (unknown) | untracked | 4 / 0 / 0 / 0 | - | (description needed) |
-| [plans/map](../../plans/map/) | plan (unknown) | untracked | 3 / 0 / 0 / 0 | - | (description needed) |
-| [public](../../public/) | other (unknown) | tracked | 2 / 0 / 29 / 0 | - | (description needed) |
+| [plans](../../plans/) | plan (unknown) | tracked | 16 / 0 / 0 / 0 | - | (description needed) |
+| [plans/agents](../../plans/agents/) | plan (unknown) | ignored | 11 / 0 / 0 / 0 | - | (description needed) |
+| [plans/map](../../plans/map/) | plan (unknown) | tracked | 3 / 0 / 0 / 0 | - | (description needed) |
+| [public](../../public/) | other (unknown) | tracked | 1 / 0 / 31 / 0 | - | (description needed) |
 | [scripts](../../scripts/) | other (unknown) | tracked | 8 / 0 / 0 / 1 | - | (description needed) |
 | [src](../../src/) | other (unknown) | tracked | 19 / 0 / 0 / 33 | - | (description needed) |
 | [supabase](../../supabase/) | other (unknown) | tracked | 4 / 0 / 0 / 2 | - | (description needed) |
 | [tailwind.config.mjs](../../tailwind.config.mjs) | file (unknown) | tracked | 1 / 0 / 0 / 0 | - | (description needed) |
-| [tools](../../tools/) | tool (unknown) | untracked | 3 / 0 / 0 / 0 | - | (description needed) |
+| [tools](../../tools/) | tool (unknown) | tracked | 6 / 0 / 0 / 0 | - | (description needed) |
 | [tsconfig.json](../../tsconfig.json) | file (unknown) | tracked | 1 / 0 / 0 / 0 | - | (description needed) |
 | [vercel.json](../../vercel.json) | file (unknown) | tracked | 1 / 0 / 0 / 0 | - | (description needed) |
 
