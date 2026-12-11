@@ -85,6 +85,7 @@ Oxford Navy `#0F172A` primary, off-white surfaces, 8–12px rounded corners, no 
 - `docs/sources/` — the original raw markdown specs. Provenance only; don't edit, and don't treat as more current than the wiki.
 - `Images/` — the asset source (`logo.png`, `banner.png`, `banner-mobile.jpeg`, `profile-pic.jpg`, `Buffet-quote.jpeg`). Note: specs reference `.jpg` filenames for logo/banner — the real files are `.png`; use the real filenames.
 - **`Important Docs/`** (ARN registration & NISM certificate PDFs) — **sensitive. Never commit, never copy into `public/` or any build output.** Their factual contents (identifiers already listed above) may be read and transcribed as text; the PDF files themselves stay local only and are `.gitignore`d.
+- **`Insurer Brochures/`** (Care Health and Kotak Life brochures, product-benefits and information sheets, plus Kotak's grievance policy) — the insurers' own public documents, kept local and `.gitignore`d, **open to every agent, Antigravity included**, as the source for plan facts and UINs. Never commit them or copy them into `public/` or any build output; the pages link the insurers' hosted PDFs instead. Insurer-internal material (the Care "Secure for Child" training deck), ID cards, appointment letters and agent codes are *not* in this folder and stay in `Important Docs/`.
 
 ## Agents
 
