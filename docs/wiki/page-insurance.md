@@ -26,7 +26,7 @@ Product pages are top level, not under `/insurance/`, with a breadcrumb back to 
 
 ## Data and components
 
-`insurance` in `src/data/site.ts` holds insurer names, registration lines (Care's registration number and CIN were read from Care's own brochure footers; Kotak's still need confirming), grievance links, and every plan with its brochure URL, facts and UIN where known. Plan cards (`InsurancePlanCard`), the shared disclosure block (`InsuranceDisclosure`) and the closing call to action (`InsuranceCta`) read from it. **No agent or planner codes are recorded:** the repo is public, so pages say the ID card and appointment letter are shown on request.
+`insurance` in `src/data/site.ts` holds insurer names, registration lines (Care's registration number and CIN were read from Care's own brochure footers, and Kotak's from the footer of kotaklife.com (screenshot from Abhijit); UINs were checked against the insurers' brochures on 2026-12-11), grievance links, and every plan with its brochure URL, facts and UIN where known. Plan cards (`InsurancePlanCard`), the shared disclosure block (`InsuranceDisclosure`) and the closing call to action (`InsuranceCta`) read from it. **No agent or planner codes are recorded:** the repo is public, so pages say the ID card and appointment letter are shown on request.
 
 ## Site-wide pieces
 
@@ -41,7 +41,7 @@ Brochure links only, never Buy Online flows; no premiums, claim ratios, discount
 
 ## Unconfirmed
 
-Kotak IRDAI registration number and CIN, the Signature Term and annuity UINs, the Kotak grievance email, written confirmation of health licence scope, and the insurers' no-objection to names, logos and brochure use. Not yet built: the `/mutual-funds` route and nav change from `plans/agents/briefs/2026-12-09-insurance-and-routes-plan.md`.
+The Kotak grievance email (`kli.grievance@kotak.com`, from policy documents, not found in Kotak's grievance policy PDF), written confirmation of health licence scope, and the insurers' no-objection to names, logos and brochure use. Not yet built: the `/mutual-funds` route and nav change from `plans/agents/briefs/2026-12-09-insurance-and-routes-plan.md`.
 
 Related: [plan-insurance-pages](plan-insurance-pages.md) · [regulatory-compliance](regulatory-compliance.md) · [site-architecture](site-architecture.md) · [contact-channels](contact-channels.md)
 

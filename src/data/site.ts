@@ -122,7 +122,8 @@ export const insurance = {
       logoHeight: 150,
       logoClass: 'h-9 w-auto',
       role: 'appointed agent',
-      // Published IRDAI registration and CIN from kotaklife.com.
+      // Published IRDAI registration and CIN, read from the footer of kotaklife.com
+      // (screenshot supplied by Abhijit, 2026-12-11).
       irdaiRegNo: '107',
       cin: 'U66030MH2000PLC128503',
       website: 'https://www.kotaklife.com',
@@ -198,10 +199,10 @@ export const insurance = {
     },
   ] as InsurancePlan[],
   kotakAnnuity: {
-    name: 'Kotak Variable Index Linked Annuity Plan',
+    name: 'Kotak Variable Index Annuity Plan',
     summary:
       'A non-participating, non-linked general annuity with immediate and deferred options (deferment of 5 to 25 years) and an optional variable annuity linked to the NIFTY 50.',
-    uin: '107N165V01',
+    uin: '107N165V02',
     note: 'Although labelled non-linked, the optional variable annuity is linked to the NIFTY 50 and so carries market risk. Annuity rates and options depend on the plan terms.',
     brochureUrl:
       'https://www.kotaklife.com/assets/images/uploads/insurance-plans/kotak-variable-index-linked-annuity-plan-brochure.pdf',
