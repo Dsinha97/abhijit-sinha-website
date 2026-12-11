@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComplianceCallout from '../components/ComplianceCallout.astro';
+import InsuranceDisclosure from '../components/InsuranceDisclosure.astro';
+import InsuranceCta from '../components/InsuranceCta.astro';
+import InsurancePlanCard from '../components/InsurancePlanCard.astro';
+import { url } from '../lib/url';
+import { insurance } from '../data/site';
+
+const kotak = insurance.insurers.kotak;
+
+const considerIf = [
+  'Someone depends on your income',
+  'You have a home, car or personal loan',
+  'You want to provide for your children’s education or marriage costs',
+  'You support ageing parents',
+  'You are self-employed or run a business that others rely on',
+];
+
+const gapSteps = [
+  'Add up your outstanding loans.',
+  'Add the amount your family would need to run the household for the years ahead (annual expenses × number of years).',
+  'Add future goals such as education and marriage.',
+  'Subtract your existing savings, investments and any existing life cover.',
+  'The remainder is the gap that life cover would need to fill.',
+];
+
+const riders = [
+  { name: 'Critical illness', desc: 'A sum payable on diagnosis of a listed serious illness.' },
+  { name: 'Accidental death', desc: 'An additional payout if death is due to an accident.' },
+  { name: 'Waiver of premium', desc: 'Future premiums are waived in the situations the rider names, while cover continues.' },
+  { name: 'Income benefit', desc: 'Part of the benefit is paid to the family as regular income.' },
+];
+
+const buySteps = [
+  { title: 'Talk it through', desc: 'We explain how the plans work and answer your questions.' },
+  { title: 'Read the brochure', desc: 'Each plan’s brochure on the insurer’s site sets out its benefits, exclusions and terms.' },
+  { title: 'Complete the application', desc: 'Fill in the insurer’s form and disclose your health and lifestyle details accurately.' },
+  { title: 'Medical tests, if the insurer asks', desc: 'Depending on age, cover amount and health.' },
+  { title: 'Policy issued', desc: 'Review the documents, check the free-look period and tell your nominee about the policy.' },
+];
+
+const claimSteps = [
+  { title: 'Inform the insurer', desc: 'As soon as possible, through its helpline, branch or app.' },
+  { title: 'Submit documents', desc: 'Usually the claim form, original policy document, death certificate, nominee’s ID and bank details.' },
+  { title: 'Insurer reviews the claim', desc: 'It may ask for more documents or make enquiries.' },
+  { title: 'Settlement', desc: 'The sum assured is paid to the nominee if the claim is approved.' },
+];
+
+const faqs = [
+  {
+    q: 'What can lead to a claim being rejected?',
+    a: 'Commonly: incorrect or missing information when the policy was bought, premiums not paid so the policy lapsed, and deaths that fall under the policy’s exclusions. Accurate disclosure is the best protection.',
+  },
+  {
+    q: 'What if I stop paying premiums?',
+    a: 'The policy may lapse and cover stops. Many policies offer a grace period and a chance to revive; check the policy terms.',
+  },
+  {
+    q: 'What is the free-look period?',
+    a: 'After you receive a policy you have a period, set by the policy and the rules, to review it. If you disagree with the terms you can return it, with deductions as the policy states.',
+  },
+  {
+    q: 'Can I hold more than one life insurance policy?',
+    a: 'Yes. Insurers consider your total existing cover when assessing an application, and you must disclose existing policies.',
+  },
+  {
+    q: 'Are premiums eligible for tax benefits?',
+    a: 'Tax treatment depends on the plan, the amounts and the tax law in force, which changes. Please confirm with a tax professional.',
+  },
+  {
+    q: 'Does my nominee need to know about the policy?',
+    a: 'Yes, it helps. Make sure your nominee knows the policy exists, where the documents are kept and who to contact.',
+  },
+];
+---
+
+<BaseLayout
+  title="Life Insurance Explained: Term, Unit-Linked & Annuity Plans | Abhijit Sinha"
+  description="How life insurance works and the Kotak Mahindra Life Insurance plans Abhijit Sinha distributes: term plans, unit-linked plans and an annuity plan."
+>
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-3">
+      <a href={url('insurance')} class="underline">Insurance</a> &gt; Life insurance
+    </nav>
+    <p class="text-xs font-semibold tracking-wide text-accent uppercase mb-2">Life Insurance</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">Financial security for the people who depend on you</h1>
+    <p class="text-slate-600 max-w-2xl mb-6">
+      Life insurance gives your family a financial cushion, so that loans can be repaid, goals stay on track and daily life
+      can continue if you are not there.
+    </p>
+    <div class="flex flex-wrap items-center gap-6 mb-6">
+      <img
+        src={url(kotak.logo)}
+        alt={`${kotak.short} logo`}
+        width={kotak.logoWidth}
+        height={kotak.logoHeight}
+        loading="lazy"
+        class="h-10 w-auto"
+      />
+      <p class="text-sm text-slate-600">Distributed by Abhijit Sinha as a {kotak.role} of {kotak.name}. {insurance.idCardLine}</p>
+    </div>
+    <ComplianceCallout label="Insurance Notice">
+      {insurance.statutoryLine}{" "}{insurance.separateActivityLine}
+    </ComplianceCallout>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 pb-14 sm:pb-20">
+    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">What is life insurance?</h2>
+    <p class="text-slate-600 max-w-3xl mb-3">
+      Life insurance is a contract in which an insurer pays an agreed amount, the sum assured, to your nominee if the insured
+      person dies during the policy term. In return you pay a premium.
+    </p>
+    <p class="text-slate-600 max-w-3xl mb-6">
+      It is about the people who rely on your income: a spouse, children, parents or anyone else who depends on you.
+    </p>
+    <h3 class="text-lg font-bold text-slate-900 mb-2">People often look at life insurance when</h3>
+    <ul class="list-disc list-inside text-slate-600 space-y-1 max-w-3xl">
+      {considerIf.map((c) => <li>{c}</li>)}
+    </ul>
+  </section>
+
+  <section class="bg-surface border-y border-slate-200 py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">Working out how much cover matters</h2>
+      <p class="text-slate-600 max-w-3xl mb-4">
+        There is no single right number, and we do not suggest one. One way people think about it is to list what the cover
+        would need to do:
+      </p>
+      <ol class="list-decimal list-inside text-slate-600 space-y-1 max-w-3xl">
+        {gapSteps.map((s) => <li>{s}</li>)}
+      </ol>
+      <p class="text-sm text-slate-500 max-w-3xl mt-4">
+        This is a way of organising your own figures, not a recommendation of an amount. The insurer decides what it will offer
+        after assessing your application.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Plans we distribute</h2>
+    <p class="text-slate-600 max-w-3xl mb-8">
+      The plans below are from {kotak.name}. They are listed so you can read about them, not because any one is suitable for
+      you. Each links to the insurer’s own brochure, which sets out the benefits, charges, exclusions and terms.
+    </p>
+
+    <h3 class="text-xl font-bold text-slate-900 mb-1">Term plans</h3>
+    <p class="text-slate-600 max-w-3xl mb-4">
+      A term plan pays the sum assured to the nominee if the insured person dies during the policy term. If the person
+      outlives the term, a standard term plan pays nothing. It is protection only, with no maturity benefit.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      {insurance.kotakTermPlans.map((p) => <InsurancePlanCard plan={p} insurer={kotak.short} />)}
+    </div>
+
+    <h3 class="text-xl font-bold text-slate-900 mb-1">Unit-linked and annuity plans</h3>
+    <div class="mb-4 max-w-3xl">
+      <ComplianceCallout label="Regulated by IRDAI, not SEBI">
+        These are life insurance products regulated by IRDAI. They are not mutual funds and are not regulated by SEBI.
+        <strong class="block mt-2">{insurance.ulipRiskWarning}</strong>
+      </ComplianceCallout>
+    </div>
+    <p class="text-slate-600 max-w-3xl mb-4">
+      A unit-linked plan (ULIP) combines life cover with market-linked investment. Returns are not guaranteed and depend on the
+      performance of the funds chosen. Charges apply, and the plans below do not allow withdrawal or surrender in the first five
+      years. An annuity plan is designed to provide regular income after a chosen period.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {insurance.kotakUlips.map((p) => <InsurancePlanCard plan={p} insurer={kotak.short} />)}
+      <InsurancePlanCard plan={insurance.kotakAnnuity} insurer={kotak.short} />
+    </div>
+  </section>
+
+  <section class="bg-surface border-y border-slate-200 py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Riders: optional add-ons</h2>
+      <p class="text-slate-600 max-w-3xl mb-6">
+        A rider adds a specific benefit to a base plan for an additional premium. Which riders exist, and on which plans, is set
+        by the insurer; check each plan’s brochure.
+      </p>
+      <dl class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+        {riders.map((r) => (
+          <div class="rounded-lg border border-slate-200 bg-white p-4">
+            <dt class="font-semibold text-slate-900">{r.name}</dt>
+            <dd class="text-slate-600 mt-1">{r.desc}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10">
+    <div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">How buying works</h2>
+      <ol class="space-y-4">
+        {buySteps.map((s, i) => (
+          <li class="flex gap-3">
+            <span class="h-8 w-8 shrink-0 rounded-full bg-slate-900 text-white flex items-center justify-center text-sm font-bold">{i + 1}</span>
+            <span class="text-sm text-slate-600"><strong class="text-slate-900">{s.title}.</strong> {s.desc}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="text-sm text-slate-600 mt-4">
+        <strong class="text-slate-900">Usually asked for:</strong> identity proof, address proof, income proof and recent
+        photographs. The insurer sets the exact list.
+      </p>
+      <p class="text-sm text-slate-600 mt-2">
+        Always disclose health, smoking and alcohol habits and existing policies accurately. Incorrect information can lead
+        to a claim being rejected later.
+      </p>
+    </div>
+    <div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">How a claim works</h2>
+      <ol class="space-y-4">
+        {claimSteps.map((s, i) => (
+          <li class="flex gap-3">
+            <span class="h-8 w-8 shrink-0 rounded-full bg-slate-900 text-white flex items-center justify-center text-sm font-bold">{i + 1}</span>
+            <span class="text-sm text-slate-600"><strong class="text-slate-900">{s.title}.</strong> {s.desc}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="text-sm text-slate-600 mt-4">
+        We can help your family with the documents and follow-up, but the insurer decides every claim.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 sm:px-6 pb-14 sm:pb-20">
+    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6">Frequently asked questions</h2>
+    <div class="space-y-3">
+      {faqs.map((f) => (
+        <details class="group rounded-xl border border-slate-200 bg-surface p-4">
+          <summary class="cursor-pointer font-semibold text-slate-900 min-h-[44px] flex items-center">{f.q}</summary>
+          <p class="text-sm text-slate-600 mt-2">{f.a}</p>
+        </details>
+      ))}
+    </div>
+    <p class="text-sm text-slate-600 mt-6">
+      Looking at health cover too? See <a href={url('health-insurance')} class="underline text-slate-900">Health Insurance</a>.
+    </p>
+  </section>
+
+  <InsuranceCta
+    heading="Have a question about these plans?"
+    body="Tell us what you would like to understand and we will walk you through how the plans work. There is no obligation."
+    whatsappMessage="Hello Abhijit, I would like to know more about life insurance."
+  />
+
+  <div class="pt-14 sm:pt-20">
+    <InsuranceDisclosure insurers={['kotak']} showUlipWarning />
+  </div>
+</BaseLayout>

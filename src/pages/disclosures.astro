@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import DataTable from '../components/DataTable.astro';
 import SectionCard from '../components/SectionCard.astro';
 import ComplianceCallout from '../components/ComplianceCallout.astro';
-import { distributor, commissionSchedule, commissionPeriod, empanelledAmcs, rateCardAmcs } from '../data/site';
+import { distributor, insurance, commissionSchedule, commissionPeriod, empanelledAmcs, rateCardAmcs } from '../data/site';
 import { url } from '../lib/url';
 
 const tableRows = commissionSchedule.map((r) => [r.assetClass, r.subCategories, r.year1, r.year2Plus]);
@@ -185,6 +185,25 @@ const conductGrid = [
   </section>
 
   <section class="mx-auto max-w-3xl px-4 sm:px-6 py-14 sm:py-20">
+    <h2 class="text-2xl font-bold text-slate-900 mb-4">Insurance Distribution</h2>
+    <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-3 text-sm text-slate-700">
+      <p>
+        {distributor.name} distributes insurance as an appointed agent of {insurance.insurers.kotak.name} (life insurance)
+        and {insurance.insurers.care.name} (health insurance). {insurance.separateActivityLine}
+      </p>
+      <p>{insurance.commissionLine} No commission rates are published on this website.</p>
+      <p>
+        {insurance.statutoryLine} Complaints about an insurance policy go first to the insurer
+        (<a href={insurance.insurers.kotak.grievanceUrl} target="_blank" rel="noopener noreferrer" class="underline text-slate-900">{insurance.insurers.kotak.short}</a>,
+        <a href={insurance.insurers.care.grievanceUrl} target="_blank" rel="noopener noreferrer" class="underline text-slate-900">{insurance.insurers.care.short}</a>)
+        and then to the Insurance Ombudsman or the IRDAI
+        <a href={insurance.irdaiGrievanceUrl} target="_blank" rel="noopener noreferrer" class="underline text-slate-900">Bima Bharosa</a> portal.
+        See <a href={url('insurance')} class="underline text-slate-900">Insurance</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-4 sm:px-6 pb-14 sm:pb-20">
     <ComplianceCallout label="Distributor Disclaimer">
       {distributor.name} is an AMFI-registered Mutual Fund Distributor ({distributor.arn}). The schemes and asset categories mentioned are for informational and distribution purposes only. Past performance does not guarantee future results.
     </ComplianceCallout>

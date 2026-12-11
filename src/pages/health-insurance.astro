@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComplianceCallout from '../components/ComplianceCallout.astro';
+import InsuranceDisclosure from '../components/InsuranceDisclosure.astro';
+import InsuranceCta from '../components/InsuranceCta.astro';
+import InsurancePlanCard from '../components/InsurancePlanCard.astro';
+import { url } from '../lib/url';
+import { insurance } from '../data/site';
+
+const care = insurance.insurers.care;
+
+const why = [
+  { title: 'Medical costs change', desc: 'Hospital bills, surgery costs and medicine prices can rise over time.' },
+  { title: 'Illness can be sudden', desc: 'Accidents, infections and lifestyle conditions often come without warning.' },
+  { title: 'Savings are usually meant for goals', desc: 'A hospital stay can force money meant for other goals to be used.' },
+  { title: 'Waiting periods start at purchase', desc: 'Certain illnesses are not covered until a waiting period ends, and the clock starts when the policy does.' },
+];
+
+// General definitions only. Exact periods, limits and percentages differ by
+// plan and are changed by IRDAI from time to time, so none are stated here.
+const features = [
+  { term: 'Cashless claim', meaning: 'The insurer pays a network hospital directly.', note: 'Check that your hospital is in the insurer’s network.' },
+  { term: 'Reimbursement claim', meaning: 'You pay first and claim the amount afterwards.', note: 'Needs the original bills and documents.' },
+  { term: 'Waiting period', meaning: 'A period at the start when certain illnesses are not covered.', note: 'Differs by plan and condition; see the brochure.' },
+  { term: 'Pre-existing disease', meaning: 'A condition you had before buying the policy.', note: 'Cover usually starts after a waiting period set in the policy.' },
+  { term: 'Room rent limit', meaning: 'A cap on the room category or daily rent.', note: 'A limit can reduce what the insurer pays on the whole claim.' },
+  { term: 'Co-payment', meaning: 'You pay a fixed percentage of each claim.', note: 'Check whether the plan applies one.' },
+  { term: 'Sub-limits', meaning: 'Caps on specific treatments or illnesses.', note: 'You may pay the difference above the cap.' },
+  { term: 'No-claim bonus', meaning: 'Extra cover added for claim-free years, where the plan offers it.', note: 'Terms and caps are in the brochure.' },
+  { term: 'Restoration', meaning: 'Some plans refill the sum insured after it is used.', note: 'Conditions differ; read how it applies.' },
+  { term: 'Day-care procedures', meaning: 'Treatments that do not need a 24-hour stay.', note: 'Check what the plan lists.' },
+  { term: 'Pre and post hospitalisation', meaning: 'Costs before admission and after discharge.', note: 'Covered for a set number of days if the plan says so.' },
+];
+
+const lookAt = [
+  'Who is being insured. Parents’ needs and premiums differ from those of younger family members.',
+  'The sum insured, and whether it can run out in a single large claim.',
+  'Room rent limits, co-payment, sub-limits, waiting periods and exclusions, not only the premium.',
+  'Whether hospitals near you are in the insurer’s network.',
+  'Employer cover, if any: it usually ends when the job does, so check what you would have afterwards.',
+  'The exclusions. Every policy has them, and it is better to read them before buying.',
+];
+
+const cashless = [
+  'Choose a network hospital.',
+  'Show your health card and ID at the hospital’s insurance desk.',
+  'The hospital sends a pre-authorisation request to the insurer.',
+  'If approved, treatment goes ahead and the insurer pays the hospital for covered items. You pay for anything not covered.',
+];
+
+const reimbursement = [
+  'Pay the hospital bills yourself.',
+  'Collect all original bills, the discharge summary, reports and prescriptions.',
+  'Submit the claim form and documents to the insurer within the time the policy states.',
+  'The insurer reviews the claim and pays what is admissible.',
+];
+
+const faqs = [
+  {
+    q: 'Will pre-existing conditions be covered?',
+    a: 'Cover for them usually begins only after a waiting period set in the policy. Disclose them accurately when applying; hiding a condition can lead to a claim being rejected.',
+  },
+  {
+    q: 'Can I buy health insurance for my parents?',
+    a: 'Many plans allow it, and some are designed for senior citizens. Such plans commonly have co-payments, longer waiting periods and sub-limits, so read the terms closely.',
+  },
+  {
+    q: 'What is the difference between a family floater and individual policies?',
+    a: 'A floater shares one sum insured among the members. Individual policies give each person a separate sum insured. Which plans offer which is stated in each brochure.',
+  },
+  {
+    q: 'Are premiums eligible for tax benefits?',
+    a: 'Deductions may be available under the Income Tax Act, depending on the amounts and the tax law in force, which changes. Please confirm with a tax professional.',
+  },
+  {
+    q: 'Can I switch insurers?',
+    a: 'Health insurance can generally be ported at renewal, subject to the rules and the new insurer’s acceptance. Check the conditions before you decide.',
+  },
+  {
+    q: 'What happens if I do not renew on time?',
+    a: 'Most policies allow a grace period. After it, the policy can lapse and accumulated benefits, such as waiting-period credit, may be lost. Setting a reminder helps.',
+  },
+];
+---
+
+<BaseLayout
+  title="Health Insurance Explained: Care Health Plans | Abhijit Sinha"
+  description="How health insurance works and the Care Health Insurance plans Abhijit Sinha distributes: Care Supreme, Ultimate Care and Ultimate Care Senior."
+>
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-3">
+      <a href={url('insurance')} class="underline">Insurance</a> &gt; Health insurance
+    </nav>
+    <p class="text-xs font-semibold tracking-wide text-accent uppercase mb-2">Health Insurance</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">One hospital stay should not undo years of savings</h1>
+    <p class="text-slate-600 max-w-2xl mb-6">
+      Health insurance helps pay for medical treatment so you can concentrate on recovery rather than on arranging money.
+    </p>
+    <div class="flex flex-wrap items-center gap-6 mb-6">
+      <img
+        src={url(care.logo)}
+        alt={`${care.short} logo`}
+        width={care.logoWidth}
+        height={care.logoHeight}
+        loading="lazy"
+        class="h-10 w-auto"
+      />
+      <p class="text-sm text-slate-600">Distributed by Abhijit Sinha as an {care.role} of {care.name}. {insurance.idCardLine}</p>
+    </div>
+    <ComplianceCallout label="Insurance Notice">
+      {insurance.statutoryLine}{" "}{insurance.separateActivityLine}
+    </ComplianceCallout>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 pb-14 sm:pb-20">
+    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">What is health insurance, and why do people buy it?</h2>
+    <p class="text-slate-600 max-w-3xl mb-6">
+      Health insurance pays for medical treatment, mainly hospitalisation, up to the sum insured. You pay a premium each year.
+      The insurer either pays the hospital directly (cashless) or reimburses you afterwards, as the policy provides.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {why.map((w) => (
+        <div class="rounded-lg border border-slate-200 bg-surface p-4">
+          <h3 class="font-semibold text-slate-900">{w.title}</h3>
+          <p class="text-sm text-slate-600 mt-1">{w.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-surface border-y border-slate-200 py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Plans we distribute</h2>
+      <p class="text-slate-600 max-w-3xl mb-8">
+        These plans are from {care.name}. They are listed so you can read about them, not because any one is suitable for you.
+        No plan is ranked or recommended here. Each links to the insurer’s own brochure, which sets out the benefits, waiting
+        periods, co-payments, sub-limits and exclusions.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {insurance.carePlans.map((p) => <InsurancePlanCard plan={p} insurer={care.short} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Key terms, explained simply</h2>
+    <p class="text-slate-600 max-w-3xl mb-6">
+      These are general definitions. The exact periods, limits and percentages differ by plan and can change, so read them in
+      the brochure and policy wording of the plan you are looking at.
+    </p>
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="min-w-full text-sm text-left">
+        <caption class="sr-only">Common health insurance terms</caption>
+        <thead class="bg-slate-100 text-slate-700">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-semibold">Term</th>
+            <th scope="col" class="px-4 py-3 font-semibold">What it means</th>
+            <th scope="col" class="px-4 py-3 font-semibold">Worth checking</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 text-slate-600">
+          {features.map((f) => (
+            <tr>
+              <th scope="row" class="px-4 py-3 font-semibold text-slate-900 align-top">{f.term}</th>
+              <td class="px-4 py-3 align-top">{f.meaning}</td>
+              <td class="px-4 py-3 align-top">{f.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bg-surface border-y border-slate-200 py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">Things people look at before choosing</h2>
+      <ul class="list-disc list-inside text-slate-600 space-y-2 max-w-3xl">
+        {lookAt.map((l) => <li>{l}</li>)}
+      </ul>
+      <p class="text-sm text-slate-500 max-w-3xl mt-4">
+        This list is general information, not advice on which plan or sum insured is right for you.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10">
+    <div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">How a cashless claim works</h2>
+      <ol class="list-decimal list-inside text-sm text-slate-600 space-y-2">
+        {cashless.map((s) => <li>{s}</li>)}
+      </ol>
+    </div>
+    <div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">How a reimbursement claim works</h2>
+      <ol class="list-decimal list-inside text-sm text-slate-600 space-y-2">
+        {reimbursement.map((s) => <li>{s}</li>)}
+      </ol>
+    </div>
+    <p class="text-sm text-slate-600 lg:col-span-2">
+      For a planned hospital stay, inform the insurer before admission. In an emergency, inform it within the time your policy
+      states. We can help you with intimation, documents and follow-up, but the insurer decides every claim.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 sm:px-6 pb-14 sm:pb-20">
+    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6">Frequently asked questions</h2>
+    <div class="space-y-3">
+      {faqs.map((f) => (
+        <details class="group rounded-xl border border-slate-200 bg-surface p-4">
+          <summary class="cursor-pointer font-semibold text-slate-900 min-h-[44px] flex items-center">{f.q}</summary>
+          <p class="text-sm text-slate-600 mt-2">{f.a}</p>
+        </details>
+      ))}
+    </div>
+    <p class="text-sm text-slate-600 mt-6">
+      Looking at life cover too? See <a href={url('life-insurance')} class="underline text-slate-900">Life Insurance</a>.
+    </p>
+  </section>
+
+  <InsuranceCta
+    heading="Have a question about these plans?"
+    body="Tell us what you would like to understand and we will walk you through how the plans work. There is no obligation."
+    whatsappMessage="Hello Abhijit, I would like to know more about health insurance."
+  />
+
+  <div class="pt-14 sm:pt-20">
+    <InsuranceDisclosure insurers={['care']} />
+  </div>
+</BaseLayout>

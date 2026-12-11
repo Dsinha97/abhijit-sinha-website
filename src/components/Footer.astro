@@ -1,6 +1,6 @@
 ---
 import { url } from '../lib/url';
-import { distributor, statutory, footerLinks, empanelledAmcs, googleBusiness } from '../data/site';
+import { distributor, statutory, footerLinks, empanelledAmcs, googleBusiness, insurance } from '../data/site';
 
 const year = new Date().getFullYear();
 
@@ -23,6 +23,15 @@ const itemClass = 'hover:text-white transition-colors min-h-[44px] inline-flex i
 
     <p class="text-sm text-slate-400 max-w-3xl">
       {statutory.distributorDisclaimer}
+    </p>
+
+    {/* Second regulated activity, kept apart from the AMFI text above. Shown
+        on every page, not only the insurance ones. */}
+    <p class="text-xs text-slate-400 max-w-3xl">
+      {insurance.statutoryLine}{' '}
+      <a href={url('insurance')} class="underline underline-offset-2 hover:text-slate-300">Insurance</a> is distributed
+      as an appointed agent of {insurance.insurers.kotak.name} and {insurance.insurers.care.name}, and is a separate
+      activity from mutual fund distribution.
     </p>
 
     {/* The logo wall itself lives on /disclosures, directly under the

@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionCard from '../components/SectionCard.astro';
+import ComplianceCallout from '../components/ComplianceCallout.astro';
+import InsuranceDisclosure from '../components/InsuranceDisclosure.astro';
+import InsuranceCta from '../components/InsuranceCta.astro';
+import { url } from '../lib/url';
+import { insurance } from '../data/site';
+
+const terms = [
+  { term: 'Premium', meaning: 'The amount you pay to keep the policy active.' },
+  {
+    term: 'Sum assured / sum insured',
+    meaning: '“Sum assured” is the amount a life insurance policy pays out; “sum insured” is the limit of a health insurance policy.',
+  },
+  { term: 'Policy term', meaning: 'How long the policy lasts.' },
+  { term: 'Nominee', meaning: 'The person who receives the money if the policyholder passes away.' },
+  { term: 'Claim', meaning: 'Your request to the insurer to pay under the policy.' },
+];
+
+const flow = [
+  { title: 'You pay a premium', desc: 'A fixed amount, paid monthly, quarterly or yearly as the policy allows.' },
+  { title: 'The insurer covers the risk', desc: 'For the period and events set out in the policy.' },
+  { title: 'A claim is paid', desc: 'When a covered event occurs and the insurer approves the claim.' },
+];
+
+const compare = [
+  { row: 'What it protects against', life: 'Loss of income due to death', health: 'Medical expenses due to illness or injury' },
+  { row: 'Who benefits', life: 'Your family or nominee', health: 'You and the family members insured' },
+  { row: 'How it pays', life: 'A sum to the nominee', health: 'Pays the hospital, or reimburses you' },
+  { row: 'Typical duration', life: 'Often long term, set at purchase', health: 'Renewed every year' },
+  { row: 'The question it answers', life: 'Will my family be financially secure without me?', health: 'Can I afford treatment without using my savings?' },
+];
+
+const faqs = [
+  {
+    q: 'I already invest through a SIP. Is insurance a different thing?',
+    a: 'Yes. Insurance and mutual fund investing do different jobs and are regulated separately: insurance by IRDAI, mutual funds by SEBI. A SIP does not pay your family if you are not around to continue it. Mutual fund distribution is a separate activity on this website, described on the Solutions page.',
+  },
+  {
+    q: 'Is insurance an investment?',
+    a: 'A pure protection plan, such as a term plan, is not an investment: it pays only on the insured event. Some plans combine insurance with savings or market-linked investment. Those carry their own charges, lock-ins and risks, which are set out in the insurer’s brochure.',
+  },
+  {
+    q: 'My employer gives me health cover. Is that all there is?',
+    a: 'Employer cover usually ends when the job does, has its own limit and may not cover the whole family. Whether it is enough for you is a decision for you to make with the policy documents in hand.',
+  },
+  {
+    q: 'When is the right time to buy?',
+    a: 'Premiums are generally lower when the person insured is younger, and health insurance waiting periods run from the day a policy starts. The right time for you depends on your own circumstances.',
+  },
+  {
+    q: 'Do you charge for explaining insurance?',
+    a: 'There is no fee from you for a conversation. Insurers pay commission on policies sold through an agent. Details are available on request.',
+  },
+];
+---
+
+<BaseLayout
+  title="Life & Health Insurance Explained | Abhijit Sinha"
+  description="Understand life and health insurance in plain language. Abhijit Sinha is an appointed agent of Kotak Mahindra Life Insurance and Care Health Insurance."
+>
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+    <p class="text-xs font-semibold tracking-wide text-accent uppercase mb-2">Insurance</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">Protect your family. Protect your financial goals.</h1>
+    <p class="text-slate-600 max-w-2xl mb-6">
+      Investing helps savings grow. Insurance helps your plans stay on track when life does not go as expected. This section
+      explains life and health insurance in plain language and lists the plans we distribute.
+    </p>
+    <div class="flex flex-wrap gap-3 mb-8">
+      <a href={url('life-insurance')} class="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition">
+        Life Insurance
+      </a>
+      <a href={url('health-insurance')} class="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+        Health Insurance
+      </a>
+    </div>
+    <div class="flex flex-wrap items-center gap-6">
+      {(['kotak', 'care'] as const).map((k) => (
+        <img
+          src={url(insurance.insurers[k].logo)}
+          alt={`${insurance.insurers[k].short} logo`}
+          width={insurance.insurers[k].logoWidth}
+          height={insurance.insurers[k].logoHeight}
+          loading="lazy"
+          class="h-10 w-auto"
+        />
+      ))}
+    </div>
+    <div class="mt-6">
+      <ComplianceCallout label="Insurance Notice">
+        {insurance.statutoryLine}{" "}{insurance.separateActivityLine}
+      </ComplianceCallout>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 pb-14 sm:pb-20">
+    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">What is insurance, in simple words?</h2>
+    <p class="text-slate-600 max-w-3xl mb-3">
+      Insurance is an agreement between you and an insurance company. You pay a premium. In return, the company promises to
+      pay if a specific financial loss happens, such as a death, a hospital bill or an accident.
+    </p>
+    <p class="text-slate-600 max-w-3xl mb-8">
+      You cannot predict what will happen, but you can decide how much of the financial burden your family would carry if it
+      does.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+      {flow.map((s, i) => (
+        <div class="text-center">
+          <div class="mx-auto mb-3 h-10 w-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold">{i + 1}</div>
+          <h3 class="font-semibold text-slate-900 mb-1">{s.title}</h3>
+          <p class="text-sm text-slate-600">{s.desc}</p>
+        </div>
+      ))}
+    </div>
+    <h3 class="text-lg font-bold text-slate-900 mb-3">Five terms worth knowing</h3>
+    <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 text-sm">
+      {terms.map((t) => (
+        <div class="rounded-lg border border-slate-200 bg-surface p-4">
+          <dt class="font-semibold text-slate-900">{t.term}</dt>
+          <dd class="text-slate-600 mt-1">{t.meaning}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="bg-surface border-y border-slate-200 py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">Why insurance is part of a financial plan</h2>
+      <p class="text-slate-600 max-w-3xl mb-4">
+        A single unexpected event can interrupt long-term plans. Insurance exists so that a serious illness or the loss of an
+        earning member does not force a family to stop saving or sell investments at an unplanned time.
+      </p>
+      <ul class="list-disc list-inside text-slate-600 space-y-1 max-w-3xl">
+        <li>A serious illness can use up savings built over years.</li>
+        <li>The loss of an earning member can end a household’s income.</li>
+        <li>A medical emergency can force savings to be withdrawn at an inconvenient time.</li>
+      </ul>
+      <p class="text-sm text-slate-500 max-w-3xl mt-4">
+        This is general information about why people buy insurance. It is not advice on whether you need a policy or how much.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Life insurance and health insurance</h2>
+    <p class="text-slate-600 max-w-3xl mb-6">They protect against different risks. They are different products from different insurers, and each has its own page.</p>
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="min-w-full text-sm text-left">
+        <caption class="sr-only">Life insurance compared with health insurance</caption>
+        <thead class="bg-slate-100 text-slate-700">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-semibold"></th>
+            <th scope="col" class="px-4 py-3 font-semibold">Life insurance</th>
+            <th scope="col" class="px-4 py-3 font-semibold">Health insurance</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 text-slate-600">
+          {compare.map((r) => (
+            <tr>
+              <th scope="row" class="px-4 py-3 font-semibold text-slate-900 align-top">{r.row}</th>
+              <td class="px-4 py-3 align-top">{r.life}</td>
+              <td class="px-4 py-3 align-top">{r.health}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 pb-14 sm:pb-20 grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <SectionCard eyebrow={insurance.insurers.kotak.short} title="Life Insurance" as="h2">
+      <p class="mb-4">
+        Life insurance pays a sum to your nominee if the insured person dies during the policy term. We distribute plans from
+        {insurance.insurers.kotak.name}, including term plans.
+      </p>
+      <a href={url('life-insurance')} class="underline text-slate-900 font-semibold inline-flex min-h-[44px] items-center">View Life Insurance</a>
+    </SectionCard>
+    <SectionCard eyebrow={insurance.insurers.care.short} title="Health Insurance" as="h2">
+      <p class="mb-4">
+        Health insurance covers hospital and treatment costs up to the sum insured, as the policy states. We distribute plans
+        from {insurance.insurers.care.name}.
+      </p>
+      <a href={url('health-insurance')} class="underline text-slate-900 font-semibold inline-flex min-h-[44px] items-center">View Health Insurance</a>
+    </SectionCard>
+  </section>
+
+  <section class="bg-surface border-y border-slate-200 py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-10">How a conversation works</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[
+          { title: 'Talk it through', desc: 'We listen to your situation and answer your questions about how insurance works.' },
+          { title: 'See the plans we offer', desc: 'We show you the plans available from our two insurers and where to read each one’s brochure and policy wording.' },
+          { title: 'Apply with support', desc: 'We help with the forms and documents the insurer asks for.' },
+          { title: 'Help at claim time', desc: 'We help you and your family follow the insurer’s claim process.' },
+        ].map((s, i) => (
+          <div class="text-center">
+            <div class="mx-auto mb-3 h-10 w-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold">{i + 1}</div>
+            <h3 class="font-semibold text-slate-900 mb-1">{s.title}</h3>
+            <p class="text-sm text-slate-600">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-sm text-slate-500 text-center max-w-2xl mx-auto mt-8">
+        We are appointed agents of these two insurers only, so we do not compare plans across the wider insurance market.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 sm:px-6 py-14 sm:py-20">
+    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6">Frequently asked questions</h2>
+    <div class="space-y-3">
+      {faqs.map((f) => (
+        <details class="group rounded-xl border border-slate-200 bg-surface p-4">
+          <summary class="cursor-pointer font-semibold text-slate-900 min-h-[44px] flex items-center">{f.q}</summary>
+          <p class="text-sm text-slate-600 mt-2">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <InsuranceCta
+    heading="Questions about insurance?"
+    body="Speak to us and we will explain how the plans work. There is no obligation."
+    whatsappMessage="Hello Abhijit, I would like to know more about life and health insurance."
+  />
+
+  <div class="pt-14 sm:pt-20">
+    <InsuranceDisclosure />
+  </div>
+</BaseLayout>

@@ -1,0 +1,60 @@
+---
+// The statutory block shared by every insurance page. The single-line
+// "subject matter of solicitation" notice also sits in Footer.astro on every
+// page; this block adds the appointment, grievance routes and the "not a
+// recommendation" statement beside the content it qualifies.
+import { url } from '../lib/url';
+import { insurance, distributor } from '../data/site';
+
+interface Props {
+  /** Which insurers the page names. */
+  insurers?: Array<'kotak' | 'care'>;
+  /** Adds the statutory ULIP wording on pages that describe unit-linked plans. */
+  showUlipWarning?: boolean;
+}
+const { insurers = ['kotak', 'care'], showUlipWarning = false } = Astro.props;
+---
+
+<section class="mx-auto max-w-6xl px-4 sm:px-6 pb-14 sm:pb-20">
+  <div class="rounded-xl border border-slate-200 bg-surface p-5 sm:p-6 text-xs sm:text-sm text-slate-600 space-y-3">
+    <p class="font-semibold text-slate-900">Insurance disclosures</p>
+    <p>
+      {distributor.name} distributes insurance as an appointed agent of
+      {insurers.map((k, i) => (
+        <>
+          <strong class="text-slate-800">{insurance.insurers[k].name}</strong> ({insurance.insurers[k].category.toLowerCase()}){i < insurers.length - 1 ? ' and ' : '.'}
+        </>
+      ))}
+      {insurance.separateActivityLine} {insurance.idCardLine}
+    </p>
+    {insurers.includes('care') && (
+      <p>
+        {insurance.insurers.care.name}: IRDAI Registration No. {insurance.insurers.care.irdaiRegNo}, CIN {insurance.insurers.care.cin}.
+      </p>
+    )}
+    <p>
+      {insurance.statutoryLine} The information on this page is for general awareness. It does not constitute a
+      recommendation or personal advice, and no plan is suggested as suitable for any reader. Read the brochure and policy
+      document of any plan carefully, including its terms, conditions, exclusions, waiting periods and benefits, before
+      buying. Benefits, premiums and eligibility vary by insurer, plan, age and health, and are set by the insurer.
+    </p>
+    {showUlipWarning && <p class="font-semibold text-slate-800">{insurance.ulipRiskWarning}</p>}
+    <p>{insurance.commissionLine}</p>
+    <p>
+      <strong class="text-slate-800">Grievances.</strong> Raise a complaint with the insurer first:
+      {insurers.map((k, i) => (
+        <>
+          <a href={insurance.insurers[k].grievanceUrl} target="_blank" rel="noopener noreferrer" class="underline text-slate-900">{insurance.insurers[k].short}</a>{i < insurers.length - 1 ? ', ' : '. '}
+        </>
+      ))}
+      If it is not resolved, you can approach the Insurance Ombudsman or lodge it on the IRDAI
+      <a href={insurance.irdaiGrievanceUrl} target="_blank" rel="noopener noreferrer" class="underline text-slate-900">Bima Bharosa</a>
+      portal. Mutual fund grievances follow a different route; see
+      <a href={url('disclosures')} class="underline text-slate-900">Disclosures</a>.
+    </p>
+    <p class="text-slate-500">
+      Plan brochures open on the insurer’s own website. This site does not sell policies online, and no payment or health
+      details are collected here. {insurance.logoNotice}
+    </p>
+  </div>
+</section>
