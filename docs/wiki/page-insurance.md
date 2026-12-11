@@ -45,6 +45,10 @@ The Kotak grievance email (`kli.grievance@kotak.com`, from policy documents, not
 
 Related: [plan-insurance-pages](plan-insurance-pages.md) · [regulatory-compliance](regulatory-compliance.md) · [site-architecture](site-architecture.md) · [contact-channels](contact-channels.md)
 
+## After the merge
+
+`PUBLIC_FORM_ENDPOINT` and the Turnstile site key are set for Production only, so a Vercel preview shows "Form submissions are not yet connected" and a disabled Submit. That is deliberate (decided 2026-12-11): a preview form would write real leads into the live admin inbox. So the contact form's new insurance options are untested end to end until production. After the merge, submit one test enquiry with "Insurance Enquiry" as the mode and confirm it appears in `/admin/leads`, then delete it.
+
 ## Sources
 
 Code: `src/pages/insurance.astro`, `health-insurance.astro`, `life-insurance.astro`, `src/data/site.ts`, `src/components/Insurance*.astro`. Log entries 2026-12-11. Antigravity's mockup and handoff are in `plans/agents/antigravity/`.
