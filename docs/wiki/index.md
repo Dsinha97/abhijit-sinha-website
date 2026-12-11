@@ -10,6 +10,7 @@ Synthesized map of the design specs for abhijitsinha.in, an AMFI-registered Mutu
 - [Site Architecture](site-architecture.md) — route map and shared page framework
 - [Page: Homepage](page-homepage.md)
 - [Page: Solutions](page-solutions.md)
+- [Page: Insurance](page-insurance.md) — `/insurance`, `/health-insurance`, `/life-insurance`: built 2026-12-11, second regulated activity
 - [Page: Disclosures](page-disclosures.md)
 - [Page: Investor Services](page-investor-services.md)
 - [Page: Schedule](page-schedule.md)

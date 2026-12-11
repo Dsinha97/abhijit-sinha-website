@@ -7,7 +7,7 @@ metadata:
 
 # Insurance distribution pages — plan (2026-12-03, updated 2026-12-07, not built)
 
-Status: **plan only; most blockers answered 2026-12-07 (see "Answers received").** Nothing here is built because several facts the pages would assert are not yet confirmed. Sources: Abhijit's forwarded emails of 2026-12-03 and `Important Docs/Insurance/`.
+Status: **built 2026-12-11 on branch `feat/insurance-pages`, not yet merged — see [page-insurance](page-insurance.md).** The text below is the planning record; the build followed the three-page structure and the rules in it. Open items are listed in page-insurance. Sources: Abhijit's forwarded emails of 2026-12-03 and `Important Docs/Insurance/`.
 
 ## What the documents actually say
 
