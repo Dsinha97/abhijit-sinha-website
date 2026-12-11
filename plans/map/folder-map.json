@@ -181,11 +181,11 @@
    "files": {
     "text": 1,
     "docs": 1,
-    "media": 25,
+    "media": 28,
     "other": 0
    },
    "formats": [
-    ".png 17",
+    ".png 20",
     ".jpeg 4",
     ".jpg 2",
     ".webp 2",
@@ -196,6 +196,29 @@
    "ingested": "-",
    "description": "",
    "aliases": []
+  },
+  {
+   "path": "Insurer Brochures",
+   "type": "folder",
+   "kind": "reference",
+   "git": "ignored",
+   "files": {
+    "text": 0,
+    "docs": 14,
+    "media": 0,
+    "other": 0
+   },
+   "formats": [
+    ".pdf 14"
+   ],
+   "status": "active",
+   "reader": "pdftotext -enc UTF-8 FILE -",
+   "ingested": "-",
+   "description": "Care Health and Kotak Life brochures, benefit sheets and Kotak's grievance policy. Local, gitignored; open to every agent as the source for plan facts and UINs. Not for commit or public/.",
+   "aliases": [
+    "brochures",
+    "insurer PDFs"
+   ]
   },
   {
    "path": "LICENSE",
@@ -283,15 +306,15 @@
    "kind": "other",
    "git": "ignored",
    "files": {
-    "text": 41,
+    "text": 44,
     "docs": 0,
-    "media": 31,
+    "media": 33,
     "other": 0
    },
    "formats": [
-    ".png 22",
+    ".png 24",
     ".js 20",
-    ".html 16",
+    ".html 19",
     ".jpg 7",
     ".css 2"
    ],
@@ -307,13 +330,13 @@
    "kind": "other",
    "git": "tracked",
    "files": {
-    "text": 46,
+    "text": 47,
     "docs": 0,
     "media": 0,
     "other": 1
    },
    "formats": [
-    ".md 36",
+    ".md 37",
     ".json 10",
     "(none) 1"
    ],
@@ -369,14 +392,16 @@
    "kind": "plan",
    "git": "tracked",
    "files": {
-    "text": 16,
+    "text": 23,
     "docs": 0,
-    "media": 0,
+    "media": 2,
     "other": 0
    },
    "formats": [
-    ".md 10",
-    ".json 4",
+    ".md 13",
+    ".json 6",
+    ".html 2",
+    ".png 2",
     ".txt 2"
    ],
    "status": "unknown",
@@ -391,13 +416,16 @@
    "kind": "plan",
    "git": "ignored",
    "files": {
-    "text": 11,
+    "text": 18,
     "docs": 0,
-    "media": 0,
+    "media": 2,
     "other": 0
    },
    "formats": [
-    ".md 9",
+    ".md 12",
+    ".html 2",
+    ".json 2",
+    ".png 2",
     ".txt 2"
    ],
    "status": "unknown",
@@ -435,11 +463,11 @@
    "files": {
     "text": 1,
     "docs": 0,
-    "media": 31,
+    "media": 33,
     "other": 0
    },
    "formats": [
-    ".png 22",
+    ".png 24",
     ".jpg 7",
     ".jpeg 2",
     ".txt 1"
@@ -481,10 +509,10 @@
     "text": 19,
     "docs": 0,
     "media": 0,
-    "other": 33
+    "other": 39
    },
    "formats": [
-    ".astro 33",
+    ".astro 39",
     ".ts 17",
     ".css 1",
     ".json 1"

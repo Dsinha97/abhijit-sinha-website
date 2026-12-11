@@ -1,4 +1,14 @@
 {
   "_note": "Hand-edited. The map tool only reads this file. Keys are paths relative to the project root. Optional fields: description, aliases, kind, status.",
-  "paths": {}
+  "paths": {
+    "Insurer Brochures": {
+      "description": "Care Health and Kotak Life brochures, benefit sheets and Kotak's grievance policy. Local, gitignored; open to every agent as the source for plan facts and UINs. Not for commit or public/.",
+      "aliases": [
+        "insurer PDFs",
+        "brochures"
+      ],
+      "kind": "reference",
+      "status": "active"
+    }
+  }
 }
