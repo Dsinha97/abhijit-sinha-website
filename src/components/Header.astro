@@ -58,7 +58,7 @@ const mobileNavLinkClass =
       <img src={url('images/logo.png')} alt="Abhijit Sinha, AMFI Registered Mutual Fund and SIF Distributor, ARN-367596" width="1493" height="357" class="h-10 sm:h-12 group-data-[scrolled]:h-8 sm:group-data-[scrolled]:h-9 w-auto transition-[height] duration-200 motion-reduce:transition-none" />
     </a>
 
-    <nav class="hidden xl:flex items-center gap-6" aria-label="Primary">
+    <nav class="hidden min-[1100px]:flex items-center gap-6" aria-label="Primary">
       {nav.map((item) => (
         <a
           href={url(item.href.replace(/^\//, ''))}
@@ -84,7 +84,7 @@ const mobileNavLinkClass =
       <button
         id="mobile-menu-btn"
         type="button"
-        class="xl:hidden inline-flex items-center justify-center h-11 w-11 rounded-lg border border-slate-200 text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        class="min-[1100px]:hidden inline-flex items-center justify-center h-11 w-11 rounded-lg border border-slate-200 text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label="Open menu"
@@ -99,7 +99,7 @@ const mobileNavLinkClass =
     </div>
   </div>
 
-  <div id="mobile-menu" class="xl:hidden hidden border-t border-slate-200 bg-white">
+  <div id="mobile-menu" class="min-[1100px]:hidden hidden border-t border-slate-200 bg-white">
     <nav class="px-4 py-3 flex flex-col" aria-label="Mobile Primary">
       {nav.map((item) => (
         <a
