@@ -3,7 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionCard from '../components/SectionCard.astro';
 import DataTable from '../components/DataTable.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { distributor, rtaPortals } from '../data/site';
+import { url } from '../lib/url';
+import { distributor, insurance, rtaPortals } from '../data/site';
 
 const serviceGrid = [
   {
@@ -59,6 +60,15 @@ const rtaRows = rtaPortals.map((r) => [r.provider, r.coveredAmcs, r.portals, r.s
         rows={rtaRows}
         caption="Registrar and Transfer Agent portal directory"
       />
+      <p class="mt-6 text-sm text-slate-600">
+        Looking for life or health insurance servicing? The RTA portals above are for mutual funds only. Insurance policy
+        servicing and grievances are handled directly through{' '}
+        <a href={insurance.insurers.kotak.grievanceUrl} target="_blank" rel="noopener noreferrer" class="underline text-slate-900">{insurance.insurers.kotak.short}</a>
+        {' '}(<a href={`mailto:${insurance.insurers.kotak.grievanceEmail}`} class="underline text-slate-900">{insurance.insurers.kotak.grievanceEmail}</a>),{' '}
+        <a href={insurance.insurers.care.grievanceUrl} target="_blank" rel="noopener noreferrer" class="underline text-slate-900">{insurance.insurers.care.short}</a>,
+        or IRDAI <a href={insurance.irdaiGrievanceUrl} target="_blank" rel="noopener noreferrer" class="underline text-slate-900">Bima Bharosa</a>.
+        See <a href={url('insurance')} class="underline text-slate-900">Insurance</a>.
+      </p>
     </div>
   </section>
 

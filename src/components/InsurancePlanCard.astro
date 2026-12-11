@@ -4,11 +4,13 @@ import type { InsurancePlan } from '../data/site';
 interface Props {
   plan: InsurancePlan;
   insurer: string;
+  surface?: 'surface' | 'white';
 }
-const { plan, insurer } = Astro.props;
+const { plan, insurer, surface = 'surface' } = Astro.props;
+const cardBg = surface === 'white' ? 'bg-white' : 'bg-surface';
 ---
 
-<div class="rounded-xl border border-slate-200 bg-surface p-5 sm:p-6 h-full flex flex-col">
+<div class:list={['rounded-xl border border-slate-200 p-5 sm:p-6 h-full flex flex-col', cardBg]}>
   <p class="text-xs font-semibold tracking-wide text-accent uppercase mb-1">{insurer}</p>
   <h3 class="text-lg font-bold text-slate-900 mb-2">{plan.name}</h3>
   <div class="text-sm text-slate-600 flex-1 space-y-2">

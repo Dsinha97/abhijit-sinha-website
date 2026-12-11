@@ -194,7 +194,8 @@ const conductGrid = [
       <p>{insurance.commissionLine} No commission rates are published on this website.</p>
       <p>
         {insurance.statutoryLine} Complaints about an insurance policy go first to the insurer
-        (<a href={insurance.insurers.kotak.grievanceUrl} target="_blank" rel="noopener noreferrer" class="underline text-slate-900">{insurance.insurers.kotak.short}</a>,
+        (<a href={insurance.insurers.kotak.grievanceUrl} target="_blank" rel="noopener noreferrer" class="underline text-slate-900">{insurance.insurers.kotak.short}</a>
+        — <a href={`mailto:${insurance.insurers.kotak.grievanceEmail}`} class="underline text-slate-900">{insurance.insurers.kotak.grievanceEmail}</a>,
         <a href={insurance.insurers.care.grievanceUrl} target="_blank" rel="noopener noreferrer" class="underline text-slate-900">{insurance.insurers.care.short}</a>)
         and then to the Insurance Ombudsman or the IRDAI
         <a href={insurance.irdaiGrievanceUrl} target="_blank" rel="noopener noreferrer" class="underline text-slate-900">Bima Bharosa</a> portal.

@@ -41,7 +41,7 @@ const { headers, rows, caption, stackOnMobile = false } = Astro.props;
   </ul>
 )}
 <div
-  class:list={['overflow-x-auto rounded-xl border border-slate-200', stackOnMobile && 'hidden sm:block']}
+  class:list={['relative overflow-x-auto rounded-xl border border-slate-200', stackOnMobile && 'hidden sm:block']}
   tabindex="0"
   role="region"
   aria-label={caption ? `${caption} (scrollable)` : 'Table (scrollable)'}

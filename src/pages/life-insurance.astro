@@ -5,7 +5,7 @@ import InsuranceDisclosure from '../components/InsuranceDisclosure.astro';
 import InsuranceCta from '../components/InsuranceCta.astro';
 import InsurancePlanCard from '../components/InsurancePlanCard.astro';
 import { url } from '../lib/url';
-import { insurance } from '../data/site';
+import { distributor, insurance } from '../data/site';
 
 const kotak = insurance.insurers.kotak;
 
@@ -78,10 +78,13 @@ const faqs = [
 <BaseLayout
   title="Life Insurance Explained: Term, Unit-Linked & Annuity Plans | Abhijit Sinha"
   description="How life insurance works and the Kotak Mahindra Life Insurance plans Abhijit Sinha distributes: term plans, unit-linked plans and an annuity plan."
+  whatsappMessage="Hello Abhijit, I would like to know more about life insurance."
 >
   <section class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
-    <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-3">
-      <a href={url('insurance')} class="underline">Insurance</a> &gt; Life insurance
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-3 flex items-center gap-1.5">
+      <a href={url('insurance')} class="underline min-h-[44px] inline-flex items-center">Insurance</a>
+      <span aria-hidden="true">&gt;</span>
+      <span>Life insurance</span>
     </nav>
     <p class="text-xs font-semibold tracking-wide text-accent uppercase mb-2">Life Insurance</p>
     <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">Financial security for the people who depend on you</h1>
@@ -95,10 +98,9 @@ const faqs = [
         alt={`${kotak.short} logo`}
         width={kotak.logoWidth}
         height={kotak.logoHeight}
-        loading="lazy"
-        class="h-10 w-auto"
+        class={kotak.logoClass}
       />
-      <p class="text-sm text-slate-600">Distributed by Abhijit Sinha as a {kotak.role} of {kotak.name}. {insurance.idCardLine}</p>
+      <p class="text-sm text-slate-600">Distributed by {distributor.name} as an {kotak.role} of {kotak.name}. {insurance.idCardLine}</p>
     </div>
     <ComplianceCallout label="Insurance Notice">
       {insurance.statutoryLine}{" "}{insurance.separateActivityLine}
@@ -153,7 +155,7 @@ const faqs = [
       {insurance.kotakTermPlans.map((p) => <InsurancePlanCard plan={p} insurer={kotak.short} />)}
     </div>
 
-    <h3 class="text-xl font-bold text-slate-900 mb-1">Unit-linked and annuity plans</h3>
+    <h3 class="text-xl font-bold text-slate-900 mb-1">Unit-linked plans (ULIPs)</h3>
     <div class="mb-4 max-w-3xl">
       <ComplianceCallout label="Regulated by IRDAI, not SEBI">
         These are life insurance products regulated by IRDAI. They are not mutual funds and are not regulated by SEBI.
@@ -163,10 +165,19 @@ const faqs = [
     <p class="text-slate-600 max-w-3xl mb-4">
       A unit-linked plan (ULIP) combines life cover with market-linked investment. Returns are not guaranteed and depend on the
       performance of the funds chosen. Charges apply, and the plans below do not allow withdrawal or surrender in the first five
-      years. An annuity plan is designed to provide regular income after a chosen period.
+      years.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      {insurance.kotakUlips.map((p) => <InsurancePlanCard plan={p} insurer={kotak.short} />)}
+    </div>
+
+    <h3 class="text-xl font-bold text-slate-900 mb-1">Annuity plan</h3>
+    <p class="text-slate-600 max-w-3xl mb-4">
+      An annuity plan is a life insurance product regulated by IRDAI (not a mutual fund regulated by SEBI), designed to provide
+      regular income after a chosen period. In the plan below, the optional variable annuity is linked to the NIFTY 50 and
+      carries market risk.
     </p>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {insurance.kotakUlips.map((p) => <InsurancePlanCard plan={p} insurer={kotak.short} />)}
       <InsurancePlanCard plan={insurance.kotakAnnuity} insurer={kotak.short} />
     </div>
   </section>
@@ -230,13 +241,18 @@ const faqs = [
     <div class="space-y-3">
       {faqs.map((f) => (
         <details class="group rounded-xl border border-slate-200 bg-surface p-4">
-          <summary class="cursor-pointer font-semibold text-slate-900 min-h-[44px] flex items-center">{f.q}</summary>
+          <summary class="cursor-pointer font-semibold text-slate-900 min-h-[44px] flex items-center justify-between gap-4 list-none [&::-webkit-details-marker]:hidden">
+            <span>{f.q}</span>
+            <svg class="h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
           <p class="text-sm text-slate-600 mt-2">{f.a}</p>
         </details>
       ))}
     </div>
     <p class="text-sm text-slate-600 mt-6">
-      Looking at health cover too? See <a href={url('health-insurance')} class="underline text-slate-900">Health Insurance</a>.
+      Looking at health cover too? See <a href={url('health-insurance')} class="underline text-slate-900 min-h-[44px] inline-flex items-center">Health Insurance</a>.
     </p>
   </section>
 

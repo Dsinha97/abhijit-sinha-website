@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ComplianceCallout from '../components/ComplianceCallout.astro';
+import DataTable from '../components/DataTable.astro';
 import InsuranceDisclosure from '../components/InsuranceDisclosure.astro';
 import InsuranceCta from '../components/InsuranceCta.astro';
 import InsurancePlanCard from '../components/InsurancePlanCard.astro';
 import { url } from '../lib/url';
-import { insurance } from '../data/site';
+import { distributor, insurance } from '../data/site';
 
 const care = insurance.insurers.care;
 
@@ -86,10 +87,13 @@ const faqs = [
 <BaseLayout
   title="Health Insurance Explained: Care Health Plans | Abhijit Sinha"
   description="How health insurance works and the Care Health Insurance plans Abhijit Sinha distributes: Care Supreme, Ultimate Care and Ultimate Care Senior."
+  whatsappMessage="Hello Abhijit, I would like to know more about health insurance."
 >
   <section class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
-    <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-3">
-      <a href={url('insurance')} class="underline">Insurance</a> &gt; Health insurance
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-3 flex items-center gap-1.5">
+      <a href={url('insurance')} class="underline min-h-[44px] inline-flex items-center">Insurance</a>
+      <span aria-hidden="true">&gt;</span>
+      <span>Health insurance</span>
     </nav>
     <p class="text-xs font-semibold tracking-wide text-accent uppercase mb-2">Health Insurance</p>
     <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">One hospital stay should not undo years of savings</h1>
@@ -102,10 +106,9 @@ const faqs = [
         alt={`${care.short} logo`}
         width={care.logoWidth}
         height={care.logoHeight}
-        loading="lazy"
-        class="h-10 w-auto"
+        class={care.logoClass}
       />
-      <p class="text-sm text-slate-600">Distributed by Abhijit Sinha as an {care.role} of {care.name}. {insurance.idCardLine}</p>
+      <p class="text-sm text-slate-600">Distributed by {distributor.name} as an {care.role} of {care.name}. {insurance.idCardLine}</p>
     </div>
     <ComplianceCallout label="Insurance Notice">
       {insurance.statutoryLine}{" "}{insurance.separateActivityLine}
@@ -137,7 +140,7 @@ const faqs = [
         periods, co-payments, sub-limits and exclusions.
       </p>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {insurance.carePlans.map((p) => <InsurancePlanCard plan={p} insurer={care.short} />)}
+        {insurance.carePlans.map((p) => <InsurancePlanCard plan={p} insurer={care.short} surface="white" />)}
       </div>
     </div>
   </section>
@@ -148,27 +151,12 @@ const faqs = [
       These are general definitions. The exact periods, limits and percentages differ by plan and can change, so read them in
       the brochure and policy wording of the plan you are looking at.
     </p>
-    <div class="overflow-x-auto rounded-xl border border-slate-200">
-      <table class="min-w-full text-sm text-left">
-        <caption class="sr-only">Common health insurance terms</caption>
-        <thead class="bg-slate-100 text-slate-700">
-          <tr>
-            <th scope="col" class="px-4 py-3 font-semibold">Term</th>
-            <th scope="col" class="px-4 py-3 font-semibold">What it means</th>
-            <th scope="col" class="px-4 py-3 font-semibold">Worth checking</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-200 text-slate-600">
-          {features.map((f) => (
-            <tr>
-              <th scope="row" class="px-4 py-3 font-semibold text-slate-900 align-top">{f.term}</th>
-              <td class="px-4 py-3 align-top">{f.meaning}</td>
-              <td class="px-4 py-3 align-top">{f.note}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <DataTable
+      headers={['Term', 'What it means', 'Worth checking']}
+      rows={features.map((f) => [f.term, f.meaning, f.note])}
+      caption="Common health insurance terms"
+      stackOnMobile
+    />
   </section>
 
   <section class="bg-surface border-y border-slate-200 py-14 sm:py-20">
@@ -207,13 +195,18 @@ const faqs = [
     <div class="space-y-3">
       {faqs.map((f) => (
         <details class="group rounded-xl border border-slate-200 bg-surface p-4">
-          <summary class="cursor-pointer font-semibold text-slate-900 min-h-[44px] flex items-center">{f.q}</summary>
+          <summary class="cursor-pointer font-semibold text-slate-900 min-h-[44px] flex items-center justify-between gap-4 list-none [&::-webkit-details-marker]:hidden">
+            <span>{f.q}</span>
+            <svg class="h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
           <p class="text-sm text-slate-600 mt-2">{f.a}</p>
         </details>
       ))}
     </div>
     <p class="text-sm text-slate-600 mt-6">
-      Looking at life cover too? See <a href={url('life-insurance')} class="underline text-slate-900">Life Insurance</a>.
+      Looking at life cover too? See <a href={url('life-insurance')} class="underline text-slate-900 min-h-[44px] inline-flex items-center">Life Insurance</a>.
     </p>
   </section>
 

@@ -26,6 +26,9 @@ if (currentPath.length > 1) currentPath = currentPath.replace(/\/+$/, '');
 // whether the visitor has scrolled into the About section.
 function isActiveNavItem(href: string): boolean {
   if (href.includes('#')) return false;
+  if (href === '/insurance' && (currentPath === '/health-insurance' || currentPath === '/life-insurance')) {
+    return true;
+  }
   return currentPath === href;
 }
 
@@ -55,7 +58,7 @@ const mobileNavLinkClass =
       <img src={url('images/logo.png')} alt="Abhijit Sinha, AMFI Registered Mutual Fund and SIF Distributor, ARN-367596" width="1493" height="357" class="h-10 sm:h-12 group-data-[scrolled]:h-8 sm:group-data-[scrolled]:h-9 w-auto transition-[height] duration-200 motion-reduce:transition-none" />
     </a>
 
-    <nav class="hidden lg:flex items-center gap-6" aria-label="Primary">
+    <nav class="hidden lg:flex items-center gap-4 xl:gap-6" aria-label="Primary">
       {nav.map((item) => (
         <a
           href={url(item.href.replace(/^\//, ''))}

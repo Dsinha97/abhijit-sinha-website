@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionCard from '../components/SectionCard.astro';
 import ComplianceCallout from '../components/ComplianceCallout.astro';
+import DataTable from '../components/DataTable.astro';
 import InsuranceDisclosure from '../components/InsuranceDisclosure.astro';
 import InsuranceCta from '../components/InsuranceCta.astro';
 import { url } from '../lib/url';
@@ -59,6 +60,7 @@ const faqs = [
 <BaseLayout
   title="Life & Health Insurance Explained | Abhijit Sinha"
   description="Understand life and health insurance in plain language. Abhijit Sinha is an appointed agent of Kotak Mahindra Life Insurance and Care Health Insurance."
+  whatsappMessage="Hello Abhijit, I would like to know more about life and health insurance."
 >
   <section class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
     <p class="text-xs font-semibold tracking-wide text-accent uppercase mb-2">Insurance</p>
@@ -82,8 +84,7 @@ const faqs = [
           alt={`${insurance.insurers[k].short} logo`}
           width={insurance.insurers[k].logoWidth}
           height={insurance.insurers[k].logoHeight}
-          loading="lazy"
-          class="h-10 w-auto"
+          class={insurance.insurers[k].logoClass}
         />
       ))}
     </div>
@@ -145,27 +146,12 @@ const faqs = [
   <section class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
     <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Life insurance and health insurance</h2>
     <p class="text-slate-600 max-w-3xl mb-6">They protect against different risks. They are different products from different insurers, and each has its own page.</p>
-    <div class="overflow-x-auto rounded-xl border border-slate-200">
-      <table class="min-w-full text-sm text-left">
-        <caption class="sr-only">Life insurance compared with health insurance</caption>
-        <thead class="bg-slate-100 text-slate-700">
-          <tr>
-            <th scope="col" class="px-4 py-3 font-semibold"></th>
-            <th scope="col" class="px-4 py-3 font-semibold">Life insurance</th>
-            <th scope="col" class="px-4 py-3 font-semibold">Health insurance</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-200 text-slate-600">
-          {compare.map((r) => (
-            <tr>
-              <th scope="row" class="px-4 py-3 font-semibold text-slate-900 align-top">{r.row}</th>
-              <td class="px-4 py-3 align-top">{r.life}</td>
-              <td class="px-4 py-3 align-top">{r.health}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <DataTable
+      headers={['', 'Life insurance', 'Health insurance']}
+      rows={compare.map((r) => [r.row, r.life, r.health])}
+      caption="Life insurance compared with health insurance"
+      stackOnMobile
+    />
   </section>
 
   <section class="mx-auto max-w-6xl px-4 sm:px-6 pb-14 sm:pb-20 grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -213,7 +199,12 @@ const faqs = [
     <div class="space-y-3">
       {faqs.map((f) => (
         <details class="group rounded-xl border border-slate-200 bg-surface p-4">
-          <summary class="cursor-pointer font-semibold text-slate-900 min-h-[44px] flex items-center">{f.q}</summary>
+          <summary class="cursor-pointer font-semibold text-slate-900 min-h-[44px] flex items-center justify-between gap-4 list-none [&::-webkit-details-marker]:hidden">
+            <span>{f.q}</span>
+            <svg class="h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
           <p class="text-sm text-slate-600 mt-2">{f.a}</p>
         </details>
       ))}

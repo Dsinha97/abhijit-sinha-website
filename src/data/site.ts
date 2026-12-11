@@ -120,10 +120,15 @@ export const insurance = {
       logo: 'images/insurers/kotak-life.png',
       logoWidth: 674,
       logoHeight: 150,
-      role: 'Life Advisor',
+      logoClass: 'h-9 w-auto',
+      role: 'appointed agent',
+      // Published IRDAI registration and CIN from kotaklife.com.
+      irdaiRegNo: '107',
+      cin: 'U66030MH2000PLC128503',
       website: 'https://www.kotaklife.com',
       grievanceUrl: 'https://www.kotaklife.com',
-      grievanceNote: 'See the Grievance section of the insurer’s website.',
+      grievanceEmail: 'kli.grievance@kotak.com',
+      grievanceNote: 'See the Grievance Redressal section on kotaklife.com or write to kli.grievance@kotak.com.',
     },
     care: {
       name: 'Care Health Insurance Limited',
@@ -132,7 +137,8 @@ export const insurance = {
       logo: 'images/insurers/care-health.png',
       logoWidth: 404,
       logoHeight: 125,
-      role: 'insurance agent',
+      logoClass: 'h-10 w-auto',
+      role: 'appointed agent',
       // Read from the printed footer of Care's own brochures (Care Supreme,
       // Ultimate Care), 2026-12-11.
       irdaiRegNo: '148',
@@ -149,6 +155,7 @@ export const insurance = {
     {
       name: 'Kotak e-Term',
       summary: 'A non-participating, non-linked, individual pure-risk term plan.',
+      uin: '107N129V04',
       facts: [
         'Pure protection: no survival or maturity benefit at the end of the term.',
         'Three death-benefit payout choices: immediate lump sum, level recurring or increasing recurring, as the brochure describes.',
@@ -184,6 +191,7 @@ export const insurance = {
     {
       name: 'Kotak T-ULIP Nxt',
       summary: 'A non-participating unit-linked life insurance savings product.',
+      uin: '107L138V01',
       note: 'The investment risk is borne by the policyholder. There is no withdrawal or surrender in the first five years.',
       brochureUrl:
         'https://www.kotaklife.com/assets/images/uploads/insurance-plans/Kotak_T-ULIP_NXT_Brochure.pdf',
@@ -193,6 +201,7 @@ export const insurance = {
     name: 'Kotak Variable Index Linked Annuity Plan',
     summary:
       'A non-participating, non-linked general annuity with immediate and deferred options (deferment of 5 to 25 years) and an optional variable annuity linked to the NIFTY 50.',
+    uin: '107N165V01',
     note: 'Although labelled non-linked, the optional variable annuity is linked to the NIFTY 50 and so carries market risk. Annuity rates and options depend on the plan terms.',
     brochureUrl:
       'https://www.kotaklife.com/assets/images/uploads/insurance-plans/kotak-variable-index-linked-annuity-plan-brochure.pdf',
@@ -227,6 +236,7 @@ export const insurance = {
     {
       name: 'Ultimate Care Senior',
       summary: 'A health insurance plan from Care Health Insurance designed for senior citizens.',
+      // UIN omitted until Care confirms a separate Senior Customer Information Sheet/UIN.
       note: 'Optional co-payment, sub-limit and deductible choices may apply. Check the brochure and policy schedule for the exact terms.',
       benefitsUrl: 'https://cms.careinsurance.com/cms/public/uploads/download_center/ultimate-care-senior---product-benefits.pdf',
       facts: [
@@ -284,6 +294,7 @@ export const footerLinks: FooterLink[] = [
   { label: 'Investor Services', href: '/investor-services' },
   { label: 'Disclosures', href: '/disclosures' },
   { label: 'SEBI SCORES 2.0', href: 'https://scores.sebi.gov.in/', kind: 'external' },
+  { label: 'IRDAI Bima Bharosa', href: insurance.irdaiGrievanceUrl, kind: 'external' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
   { label: 'Terms of Use', href: '/terms' },
   // Not a navigation target — reopens the privacy notice in place.

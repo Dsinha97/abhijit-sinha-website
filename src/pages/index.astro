@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionCard from '../components/SectionCard.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { url } from '../lib/url';
-import { distributor, googleBusiness } from '../data/site';
+import { distributor, googleBusiness, insurance } from '../data/site';
 
 const schemeCards = [
   { title: 'Equity Schemes', desc: 'Long-term capital growth across large, mid, and small-cap opportunities.' },
@@ -81,6 +81,9 @@ const schemeCards = [
           <p>35 Years Asset Management Experience</p>
           <p>Former Head of Sales Management at a leading Indian AMC</p>
           <p>AMFI {distributor.arn}</p>
+          <p class="pt-1 border-t border-slate-100 text-xs text-slate-500">
+            Separate activity: Appointed insurance agent ({insurance.insurers.kotak.short}, {insurance.insurers.care.short})
+          </p>
         </div>
         <div class="mt-4 flex flex-col items-center lg:items-start gap-2">
           <a href={url('schedule')} class="inline-flex min-h-[44px] items-center justify-center px-5 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition">
@@ -125,6 +128,27 @@ const schemeCards = [
       {schemeCards.map((card) => (
         <SectionCard title={card.title}>{card.desc}</SectionCard>
       ))}
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold tracking-wide text-accent uppercase mb-1">Insurance Distribution (Separate Activity)</p>
+        <h3 class="text-lg font-bold text-slate-900">Life &amp; Health Insurance</h3>
+        <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+          Alongside mutual fund distribution, {distributor.name} is an appointed agent of {insurance.insurers.kotak.name} and {insurance.insurers.care.name}. {insurance.statutoryLine}
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <a href={url('insurance')} class="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition">
+          Explore Insurance
+        </a>
+        <a href={url('life-insurance')} class="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+          Life
+        </a>
+        <a href={url('health-insurance')} class="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+          Health
+        </a>
+      </div>
     </div>
   </section>
 
