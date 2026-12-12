@@ -52,7 +52,7 @@ Both forms POST to the Supabase `verify-lead` edge function (`PUBLIC_FORM_ENDPOI
 browser --(FormData + cf-turnstile-response)--> verify-lead --(FormData)--> submit-lead --> leads + email
 ```
 
-The gate is a **new function in front of `submit-lead`, not a change to it**. `submit-lead` is the only working lead path on the site and its source is not in this repo, so it stays unredeployed and stays the rollback: repoint `PUBLIC_FORM_ENDPOINT` at `.../submit-lead` and the forms behave exactly as they did before.
+The gate is a **new function in front of `submit-lead`, not a change to it**. `submit-lead` is the only working lead path on the site and its source is not in this repo, so it stayed unredeployed and stayed the rollback: repoint `PUBLIC_FORM_ENDPOINT` at `.../submit-lead` and the forms behave exactly as they did before. *(Changed 2026-12-12: `submit-lead` was redeployed as v12 for the email-or-mobile change; see the section at the end of this page. The rollback still works, but it now rolls back to v12's behaviour, not the original.)*
 
 Why a gate was needed at all: the only pre-existing defence was a honeypot plus `submit-lead`'s rate limit of **3/hour per email address**. A bot that varies the address was throttled by nothing.
 
@@ -110,4 +110,6 @@ Abhijit asked why mobile was mandatory. Both fields are now optional, but at lea
 
 - **No schema change.** `leads.email` and `leads.mobile` stay `NOT NULL`; a skipped field arrives as an empty string.
 - **Admin inbox:** the Email and Call buttons only render when that field has a value, and the row summary falls back to the mobile number.
-- **Unverified risk:** `submit-lead` (source not in repo) may reject an empty email or mobile, and its 3/hour per-email limit would treat every mobile-only lead as the same email. Test one email-only and one mobile-only enquiry on production after `verify-lead` is deployed, then delete them.
+- **`submit-lead` had to change too (v12, 2026-12-12).** Its own validation required a valid email AND a mobile with 8+ digits, so with `verify-lead` alone an email-only enquiry was rejected with "Please enter a valid mobile number." — found by testing on production. The user explicitly approved redeploying it. v12 requires at least one of the two, still validates whichever is given, keys the 3/hour limit on the mobile number when no email was given (so mobile-only leads do not share one empty-email bucket), and omits `replyto` from the notification email when there is no email.
+- **Verified on production:** an email-only enquiry is stored and shows in `/admin/leads` with an Email button and no Call button; the empty, bad-email-only and bad-mobile-only cases are rejected by direct calls. **A mobile-only enquiry has not been confirmed end to end yet.**
+- **Rollback:** the v11 source was saved to the scratchpad only (not in the repo, which still does not hold `submit-lead`). The v11 behaviour is the old both-required validation, so rollback is also a revert of the form change.
