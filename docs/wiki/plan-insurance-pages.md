@@ -7,7 +7,7 @@ metadata:
 
 # Insurance distribution pages — plan (2026-12-03, updated 2026-12-07, not built)
 
-Status: **plan only; most blockers answered 2026-12-07 (see "Answers received").** Nothing here is built because several facts the pages would assert are not yet confirmed. Sources: Abhijit's forwarded emails of 2026-12-03 and `Important Docs/Insurance/`.
+Status: **built 2026-12-11 on branch `feat/insurance-pages`, not yet merged — see [page-insurance](page-insurance.md).** The text below is the planning record; the build followed the three-page structure and the rules in it. Open items are listed in page-insurance. Sources: Abhijit's forwarded emails of 2026-12-03 and `Important Docs/Insurance/`.
 
 ## What the documents actually say
 
@@ -33,7 +33,7 @@ Status: **plan only; most blockers answered 2026-12-07 (see "Answers received").
 | 1 | Written approval for insurer names/logos | Abhijit says both insurers gave **written permission to use their brochures** and he will say which to upload. Whether it also covers insurer names or logos in our own copy is **not confirmed**; the CARE letter requires written approval for both. Copy of the permission requested. | Abhijit, WhatsApp |
 | 2 | What "Kotak" means | **Life** insurance (Kotak Mahindra Life), appointed 29 Oct 2026. Not health. | Kotak ID card and letter |
 | 3 | IRDAI licence number and validity | Abhijit says there is **no separate IRDAI agent licence**; the insurer's appointment letter and ID card are the authority. Show the insurer and appointment, not a licence number. Assumption on IRDAI rules: confirm before publishing any licence-related line. | Abhijit, WhatsApp |
-| 4 | Licence scope for standalone health | Still **unconfirmed**. Kotak (life) is consistent with IC38. CARE health scope not addressed. | open |
+| 4 | Licence scope for standalone health | Kotak (life) is consistent with IC38. **Closed 2026-12-11:** Abhijit points to the CARE appointment letter of 7 Nov 2026, which appoints him an Insurance Agent (health planner) of a standalone health insurer, so selling its products is implied; the letter itself does not list products. No separate written scope from CARE. | Abhijit, WhatsApp; appointment letter |
 | 5 | Insurer grievance contacts | **Found.** Link to each insurer's own grievance page rather than copying numbers. Kotak Life: toll-free helpline, WhatsApp, complaint form, then Grievance Manager, Grievance Redressal Officer and Internal Ombudsman (14 days each), then Insurance Ombudsman and IRDAI Bima Bharosa. Care Health: toll-free helpline, email, WhatsApp, three escalation levels ending at the Grievance Redressal Officer and Internal Ombudsman, then IRDAI and the external Ombudsman. Both PDFs of named officers were not opened. | insurer websites |
 | 6 | Comparison rule | Unchanged: needs a neutral frame. | open |
 

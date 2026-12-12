@@ -79,3 +79,6 @@ __pycache__/
 plans/agents/
 plans/Decisions/private/
 tools/pb.py
+
+# Insurers' own public brochures: local reference for agents, never committed
+Insurer Brochures/

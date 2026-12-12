@@ -33,6 +33,7 @@ Route map, navigation, and the shared framework every page mounts. Sources: [des
 | `/` | Landing page: hero, philosophy, about, solutions summary, contact | [page-homepage](page-homepage.md) |
 | `/#about` | Anchor within homepage | [page-homepage](page-homepage.md) |
 | `/solutions` | Asset-class/goal-aligned scheme categories + calculators | [page-solutions](page-solutions.md) |
+| `/insurance`, `/health-insurance`, `/life-insurance` | Insurance hub, Care Health plans, Kotak Life plans (separate IRDAI-regulated activity) | [page-insurance](page-insurance.md) |
 | `/disclosures` | Commission structure & statutory disclosures | [page-disclosures](page-disclosures.md) |
 | `/investor-services` | RTA links, servicing, grievance redressal | [page-investor-services](page-investor-services.md) |
 | `/schedule` | 1:1 meeting booking | [page-schedule](page-schedule.md) |

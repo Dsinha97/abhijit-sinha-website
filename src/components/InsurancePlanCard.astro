@@ -1,0 +1,50 @@
+---
+import type { InsurancePlan } from '../data/site';
+
+interface Props {
+  plan: InsurancePlan;
+  insurer: string;
+  surface?: 'surface' | 'white';
+}
+const { plan, insurer, surface = 'surface' } = Astro.props;
+const cardBg = surface === 'white' ? 'bg-white' : 'bg-surface';
+---
+
+<div class:list={['rounded-xl border border-slate-200 p-5 sm:p-6 h-full flex flex-col', cardBg]}>
+  <p class="text-xs font-semibold tracking-wide text-accent uppercase mb-1">{insurer}</p>
+  <h3 class="text-lg font-bold text-slate-900 mb-2">{plan.name}</h3>
+  <div class="text-sm text-slate-600 flex-1 space-y-2">
+    <p>{plan.summary}</p>
+    {plan.facts && (
+      <ul class="list-disc list-inside space-y-1">
+        {plan.facts.map((f) => <li>{f}</li>)}
+      </ul>
+    )}
+    <p>{plan.note}</p>
+    {plan.uin && <p class="text-xs text-slate-500">UIN: {plan.uin}</p>}
+  </div>
+  <a
+    href={plan.brochureUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    data-track="resource"
+    data-track-label={`Brochure: ${plan.name}`}
+    aria-label={`${plan.name} brochure on the insurer's website (PDF, opens in a new tab)`}
+    class="mt-4 min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition self-start"
+  >
+    Read the insurer’s brochure (PDF)
+  </a>
+  {plan.benefitsUrl && (
+    <a
+      href={plan.benefitsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-track="resource"
+      data-track-label={`Benefits: ${plan.name}`}
+      aria-label={`${plan.name} product benefits on the insurer's website (PDF, opens in a new tab)`}
+      class="mt-2 min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition self-start"
+    >
+      Product benefits (PDF)
+    </a>
+  )}
+</div>

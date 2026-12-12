@@ -14,9 +14,10 @@ interface Props {
   image?: string;
   ogType?: string;
   jsonLd?: Record<string, unknown>;
+  whatsappMessage?: string;
 }
 
-const { title, description, image, ogType, jsonLd } = Astro.props;
+const { title, description, image, ogType, jsonLd, whatsappMessage } = Astro.props;
 ---
 
 <!doctype html>
@@ -50,7 +51,7 @@ const { title, description, image, ogType, jsonLd } = Astro.props;
     </main>
 
     <Footer />
-    <WhatsAppButton />
+    <WhatsAppButton defaultMessage={whatsappMessage} />
     <PrivacyNotice />
 
     <!-- First-party, cookieless analytics. A bundled module (never is:inline)

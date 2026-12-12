@@ -11,7 +11,7 @@ Guidance for a Gemini-model agent (Antigravity) working in this repository. The 
 ## Never
 
 - Change ARN, EUIN, NISM, address, phone or email without a new value from the user.
-- Open `.env*`, `Important Docs/`, or any key or token. Open `plans-private/` only by an explicit path in your prompt.
+- Open `.env*`, `Important Docs/`, or any key or token. `Insurer Brochures/` (the insurers' own public PDFs) is open to you for plan facts and UINs; do not commit or copy it. Open `plans-private/` only by an explicit path in your prompt.
 - Push, open a pull request or merge. A merge to `main` deploys a regulated site; only the owner approves it.
 - Put private detail, a key name or personal data in a commit or tracked file (the repo is public).
 

@@ -30,7 +30,7 @@ There is no test suite. Verification is: `astro check` passes, `npm run build` i
 
 ### Routes
 
-`/`, `/solutions`, `/disclosures`, `/investor-services`, `/knowledge-corner`, `/knowledge-corner/[slug]`, `/schedule`, `/privacy-policy`, `/terms`, `/404`, plus the noindex admin pages `/admin`, `/admin/leads`, `/admin/knowledge`, `/admin/analytics`. Full per-page section breakdown is in [docs/wiki/site-architecture.md](docs/wiki/site-architecture.md) and the individual `docs/wiki/page-*.md` notes.
+`/`, `/solutions`, `/insurance`, `/health-insurance`, `/life-insurance`, `/disclosures`, `/investor-services`, `/knowledge-corner`, `/knowledge-corner/[slug]`, `/schedule`, `/privacy-policy`, `/terms`, `/404`, plus the noindex admin pages `/admin`, `/admin/leads`, `/admin/knowledge`, `/admin/analytics`. Full per-page section breakdown is in [docs/wiki/site-architecture.md](docs/wiki/site-architecture.md) and the individual `docs/wiki/page-*.md` notes.
 
 ## Compliance rules (non-negotiable)
 
@@ -41,6 +41,7 @@ There is no test suite. Verification is: `astro check` passes, `npm run build` i
 - Numbers in brackets in the source specs (commission ranges, allocation frameworks, ARN validity dates) are **unconfirmed placeholders**. Keep them visibly marked as such in `site.ts`; do not invent real-looking figures.
 - **Never collect folio numbers, PAN, or bank details through a website form.** These are financial identifiers; storing them at rest is a DPDP liability with no operational gain. They are collected over WhatsApp/phone or through regulated AMC/RTA onboarding. The folio field was deliberately removed from `ContactForm.astro` — do not reintroduce it without a retention policy and a Privacy Policy disclosure.
 - **Empanelment and rate-card receipt are separate facts, and `site.ts` keeps them apart.** `empanelledAmcs` is every AMC the ARN is empanelled with; `rateCardAmcs` is the subset whose current brokerage rate card is on file. The Annual Trail Commission Schedule on `/disclosures` may name **only** `rateCardAmcs`, because the ranges were derived from those cards alone. Widening the AMCs named beside that table without first re-deriving the figures makes a statutory claim the documents do not support. Flip `rateCardOnFile` only after re-deriving.
+- **Insurance is a second regulated activity, kept apart from the AMFI content** ([docs/wiki/page-insurance.md](docs/wiki/page-insurance.md)). Insurer agent and planner codes never go in the repo (it is public); pages say the ID card and appointment letter are shown on request. Link each insurer's own brochure PDF, never a Buy Online flow, and copy no premium, claim-ratio, discount or award line. ULIPs and annuities stay out of the mutual fund sections and carry the IRDAI-not-SEBI notice. The insurance footer line stays on every page.
 - **The compliance-locked identifiers above must never become admin-editable.** They stay hardcoded in `site.ts` and are deliberately absent from the Supabase `site_content` table and the `/admin` UI.
 
 ## Admin dashboard & data layer
@@ -84,6 +85,7 @@ Oxford Navy `#0F172A` primary, off-white surfaces, 8–12px rounded corners, no 
 - `docs/sources/` — the original raw markdown specs. Provenance only; don't edit, and don't treat as more current than the wiki.
 - `Images/` — the asset source (`logo.png`, `banner.png`, `banner-mobile.jpeg`, `profile-pic.jpg`, `Buffet-quote.jpeg`). Note: specs reference `.jpg` filenames for logo/banner — the real files are `.png`; use the real filenames.
 - **`Important Docs/`** (ARN registration & NISM certificate PDFs) — **sensitive. Never commit, never copy into `public/` or any build output.** Their factual contents (identifiers already listed above) may be read and transcribed as text; the PDF files themselves stay local only and are `.gitignore`d.
+- **`Insurer Brochures/`** (Care Health and Kotak Life brochures, product-benefits and information sheets, plus Kotak's grievance policy) — the insurers' own public documents, kept local and `.gitignore`d, **open to every agent, Antigravity included**, as the source for plan facts and UINs. Never commit them or copy them into `public/` or any build output; the pages link the insurers' hosted PDFs instead. Insurer-internal material (the Care "Secure for Child" training deck), ID cards, appointment letters and agent codes are *not* in this folder and stay in `Important Docs/`.
 
 ## Agents
 

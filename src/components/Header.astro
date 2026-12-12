@@ -26,6 +26,9 @@ if (currentPath.length > 1) currentPath = currentPath.replace(/\/+$/, '');
 // whether the visitor has scrolled into the About section.
 function isActiveNavItem(href: string): boolean {
   if (href.includes('#')) return false;
+  if (href === '/insurance' && (currentPath === '/health-insurance' || currentPath === '/life-insurance')) {
+    return true;
+  }
   return currentPath === href;
 }
 
@@ -38,7 +41,7 @@ function isActiveNavItem(href: string): boolean {
 // (see BaseLayout.astro's scroll-shrink comment) — there's no group/variant
 // stacking here to go wrong.
 const desktopNavLinkClass =
-  'text-sm min-h-[44px] flex items-center border-b-2 border-transparent text-slate-600 font-medium transition-colors hover:text-slate-900 aria-[current=page]:text-slate-900 aria-[current=page]:font-semibold aria-[current=page]:border-accent';
+  'text-sm whitespace-nowrap min-h-[44px] flex items-center border-b-2 border-transparent text-slate-600 font-medium transition-colors hover:text-slate-900 aria-[current=page]:text-slate-900 aria-[current=page]:font-semibold aria-[current=page]:border-accent';
 const mobileNavLinkClass =
   'min-h-[44px] flex items-center text-sm pl-3 -ml-3 border-l-4 border-l-transparent border-b border-slate-100 last:border-b-0 text-slate-700 font-medium hover:text-slate-900 aria-[current=page]:text-slate-900 aria-[current=page]:font-semibold aria-[current=page]:border-l-accent aria-[current=page]:bg-surface';
 ---
@@ -55,7 +58,7 @@ const mobileNavLinkClass =
       <img src={url('images/logo.png')} alt="Abhijit Sinha, AMFI Registered Mutual Fund and SIF Distributor, ARN-367596" width="1493" height="357" class="h-10 sm:h-12 group-data-[scrolled]:h-8 sm:group-data-[scrolled]:h-9 w-auto transition-[height] duration-200 motion-reduce:transition-none" />
     </a>
 
-    <nav class="hidden lg:flex items-center gap-6" aria-label="Primary">
+    <nav class="hidden min-[1100px]:flex items-center gap-6" aria-label="Primary">
       {nav.map((item) => (
         <a
           href={url(item.href.replace(/^\//, ''))}
@@ -73,7 +76,7 @@ const mobileNavLinkClass =
         href={url(primaryCta.href.replace(/^\//, ''))}
         data-track="cta"
         data-track-label="Header CTA"
-        class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors"
+        class="hidden sm:inline-flex items-center justify-center whitespace-nowrap shrink-0 min-h-[44px] px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors"
       >
         {primaryCta.label}
       </a>
@@ -81,7 +84,7 @@ const mobileNavLinkClass =
       <button
         id="mobile-menu-btn"
         type="button"
-        class="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-lg border border-slate-200 text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        class="min-[1100px]:hidden inline-flex items-center justify-center h-11 w-11 rounded-lg border border-slate-200 text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label="Open menu"
@@ -96,7 +99,7 @@ const mobileNavLinkClass =
     </div>
   </div>
 
-  <div id="mobile-menu" class="lg:hidden hidden border-t border-slate-200 bg-white">
+  <div id="mobile-menu" class="min-[1100px]:hidden hidden border-t border-slate-200 bg-white">
     <nav class="px-4 py-3 flex flex-col" aria-label="Mobile Primary">
       {nav.map((item) => (
         <a

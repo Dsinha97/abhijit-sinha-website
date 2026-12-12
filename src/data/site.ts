@@ -79,12 +79,184 @@ export const statutory = {
     'Abhijit Sinha is an AMFI-registered Mutual Fund Distributor (ARN-367596). Content on this website is for educational and distribution purposes only.',
 } as const;
 
+// Insurance distribution (added 2026-12). A SECOND regulated activity, kept
+// apart from the AMFI/mutual fund identifiers above. Abhijit Sinha is
+// appointed as an agent of two insurers and says no separate IRDAI agent
+// licence exists, so the appointment is what the pages show. Agent and planner
+// codes are deliberately NOT recorded here: the repo is public, and the codes
+// sit in Important Docs/Insurance (gitignored). Brochure links are the
+// insurers' own hosted PDFs - never the "Buy Online" flows, which bypass the
+// agent - and no premium, claim-ratio, discount or award line is copied from
+// them. See docs/wiki/plan-insurance-pages.md.
+export type InsurancePlan = {
+  name: string;
+  /** One neutral line: what the product is, in the insurer's category words. */
+  summary: string;
+  /** Risk or limitation that must stay beside the description. */
+  note: string;
+  brochureUrl: string;
+  /** Insurer-hosted product-benefits PDF, where one exists. */
+  benefitsUrl?: string;
+  /** Plain facts read from the insurer's own pages, each kept beside its limits. */
+  facts?: string[];
+  /** Present only where read from the insurer's own document. */
+  uin?: string;
+};
+
+export const insurance = {
+  statutoryLine: 'Insurance is the subject matter of solicitation.',
+  separateActivityLine:
+    'Insurance is a separate activity from mutual fund distribution. The AMFI registration (ARN) relates to mutual funds only; insurance is distributed as an appointed agent of the insurers named on this site.',
+  commissionLine:
+    'Insurers pay commission on policies sold through an agent. Details are available on request.',
+  idCardLine: 'Agent identity card and appointment letter shown on request.',
+  ulipRiskWarning: 'In ULIPs, the investment risk in the investment portfolio is borne by the policyholder.',
+  logoNotice: 'All logos and trademarks are the property of their respective owners.',
+  insurers: {
+    kotak: {
+      name: 'Kotak Mahindra Life Insurance Company Limited',
+      short: 'Kotak Life',
+      category: 'Life insurance',
+      logo: 'images/insurers/kotak-life.png',
+      logoWidth: 674,
+      logoHeight: 150,
+      logoClass: 'h-9 w-auto',
+      role: 'appointed agent',
+      // Published IRDAI registration and CIN, read from the footer of kotaklife.com
+      // (screenshot supplied by Abhijit, 2026-12-11).
+      irdaiRegNo: '107',
+      cin: 'U66030MH2000PLC128503',
+      website: 'https://www.kotaklife.com',
+      grievanceUrl: 'https://www.kotaklife.com',
+      grievanceEmail: 'kli.grievance@kotak.com',
+      grievanceNote: 'See the Grievance Redressal section on kotaklife.com or write to kli.grievance@kotak.com.',
+    },
+    care: {
+      name: 'Care Health Insurance Limited',
+      short: 'Care Health',
+      category: 'Health insurance',
+      logo: 'images/insurers/care-health.png',
+      logoWidth: 404,
+      logoHeight: 125,
+      logoClass: 'h-10 w-auto',
+      role: 'appointed agent',
+      // Read from the printed footer of Care's own brochures (Care Supreme,
+      // Ultimate Care), 2026-12-11.
+      irdaiRegNo: '148',
+      cin: 'U66000DL2007PLC161503',
+      website: 'https://www.careinsurance.com',
+      grievanceUrl: 'https://www.careinsurance.com/customer-grievance-redressal.html',
+      grievanceNote: 'Grievance officer details are on the insurer’s grievance page.',
+    },
+  },
+  irdaiGrievanceUrl: 'https://bimabharosa.irdai.gov.in/',
+  // Kotak brochure PDFs: verified live (HTTP 200, application/pdf) 2026-12-08.
+  // The insurer can rename files, so re-check before relying on them.
+  kotakTermPlans: [
+    {
+      name: 'Kotak e-Term',
+      summary: 'A non-participating, non-linked, individual pure-risk term plan.',
+      uin: '107N129V04',
+      facts: [
+        'Pure protection: no survival or maturity benefit at the end of the term.',
+        'Three death-benefit payout choices: immediate lump sum, level recurring or increasing recurring, as the brochure describes.',
+      ],
+      note: 'A pure-risk term plan pays only on the insured event during the policy term. Read the brochure for exclusions, eligibility and disclosure requirements.',
+      brochureUrl:
+        'https://www.kotaklife.com/assets/images/uploads/insurance-plans/Kotak-e-Term-Plan-Brochure.pdf',
+    },
+    {
+      name: 'Kotak Signature Term Plan',
+      summary:
+        'A non-participating, non-linked, individual pure-risk term plan with optional accident, disability and critical illness riders.',
+      uin: '107N139V02',
+      facts: [
+        'Entry age 18 to 65, with cover available up to age 85.',
+        'Includes a Special Exit Benefit (premiums returned on termination within a stated period), subject to the conditions in the brochure.',
+        'Three optional riders: Accidental Death Benefit, Permanent Disability and Critical Illness.',
+      ],
+      note: 'Riders are optional and carry their own terms and conditions. Read the brochure for exclusions and eligibility.',
+      brochureUrl:
+        'https://www.kotaklife.com/assets/images/uploads/insurance-plans/Kotak_Signature_Term_Plan_Brochure.pdf',
+    },
+  ] as InsurancePlan[],
+  kotakUlips: [
+    {
+      name: 'Kotak e-Invest Plus',
+      summary: 'A non-participating unit-linked life insurance savings product.',
+      note: 'The investment risk is borne by the policyholder. There is no withdrawal or surrender in the first five years.',
+      brochureUrl:
+        'https://www.kotaklife.com/assets/images/uploads/insurance-plans/kotak-e-invest-plus-UIN-107L137V02-brochure.pdf',
+      uin: '107L137V02',
+    },
+    {
+      name: 'Kotak T-ULIP Nxt',
+      summary: 'A non-participating unit-linked life insurance savings product.',
+      uin: '107L138V01',
+      note: 'The investment risk is borne by the policyholder. There is no withdrawal or surrender in the first five years.',
+      brochureUrl:
+        'https://www.kotaklife.com/assets/images/uploads/insurance-plans/Kotak_T-ULIP_NXT_Brochure.pdf',
+    },
+  ] as InsurancePlan[],
+  kotakAnnuity: {
+    name: 'Kotak Variable Index Annuity Plan',
+    summary:
+      'A non-participating, non-linked general annuity with immediate and deferred options (deferment of 5 to 25 years) and an optional variable annuity linked to the NIFTY 50.',
+    uin: '107N165V02',
+    note: 'Although labelled non-linked, the optional variable annuity is linked to the NIFTY 50 and so carries market risk. Annuity rates and options depend on the plan terms.',
+    brochureUrl:
+      'https://www.kotaklife.com/assets/images/uploads/insurance-plans/kotak-variable-index-linked-annuity-plan-brochure.pdf',
+  } as InsurancePlan,
+  // Care brochures: insurer-hosted PDFs on cms.careinsurance.com, verified
+  // 2026-12-11. Ultimate Care Senior links its brochure only: Care's own
+  // Senior page points at the standard Ultimate Care Customer Information
+  // Sheet, so no sheet is shown for it until Care supplies the right one.
+  carePlans: [
+    {
+      name: 'Care Supreme',
+      summary: 'An individual and family health insurance plan from Care Health Insurance.',
+      note: 'Co-payments, sub-limits, waiting periods and exclusions apply. Read the brochure and policy wording before deciding.',
+      brochureUrl: 'https://cms.careinsurance.com/cms/public/uploads/download_center/care-supreme---brochure.pdf',
+      benefitsUrl: 'https://cms.careinsurance.com/cms/public/uploads/download_center/care-supreme---product-benefits.pdf',
+      facts: [
+        'Waiting periods: 0 days for accidents, 30 days initial, 2 years for named ailments and 3 years for pre-existing diseases, as stated in the policy wording.',
+      ],
+      uin: 'CHIHLIP27061V032627',
+    },
+    {
+      name: 'Ultimate Care',
+      summary: 'An individual and family health insurance plan from Care Health Insurance.',
+      note: 'Co-payments, sub-limits, waiting periods and exclusions apply. Read the brochure and policy wording before deciding.',
+      brochureUrl: 'https://cms.careinsurance.com/cms/public/uploads/download_center/ultimate-care---brochure.pdf',
+      benefitsUrl: 'https://cms.careinsurance.com/cms/public/uploads/download_center/ultimate-care---product-benefits.pdf',
+      facts: [
+        'Waiting periods: 30 days initial (except accidental hospitalisation), 24 months for named ailments and 36 months for pre-existing diseases, as stated in the policy wording.',
+      ],
+      uin: 'CHIHLIP26058V022526',
+    },
+    {
+      name: 'Ultimate Care Senior',
+      summary: 'A health insurance plan from Care Health Insurance designed for senior citizens.',
+      // UIN omitted until Care confirms a separate Senior Customer Information Sheet/UIN.
+      note: 'Optional co-payment, sub-limit and deductible choices may apply. Check the brochure and policy schedule for the exact terms.',
+      benefitsUrl: 'https://cms.careinsurance.com/cms/public/uploads/download_center/ultimate-care-senior---product-benefits.pdf',
+      facts: [
+        'Entry: at least one adult aged 61 or above.',
+        'Waiting periods: 30 days initial, 24 months for named ailments and 36 months for pre-existing diseases, as stated in the policy wording.',
+      ],
+      brochureUrl:
+        'https://cms.careinsurance.com/cms/public/uploads/download_center/ultimate-care-senior---brochure.pdf',
+    },
+  ] as InsurancePlan[],
+} as const;
+
 export type NavItem = { label: string; href: string };
 
 export const nav: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/#about' },
   { label: 'Solutions', href: '/solutions' },
+  { label: 'Insurance', href: '/insurance' },
   { label: 'Knowledge Corner', href: '/knowledge-corner' },
   { label: 'Disclosures', href: '/disclosures' },
   { label: 'Investor Services', href: '/investor-services' },
@@ -118,10 +290,12 @@ export type FooterLink = NavItem & { kind?: 'external' | 'privacy-choices' };
 export const footerLinks: FooterLink[] = [
   { label: 'Home', href: '/' },
   { label: 'Solutions', href: '/solutions' },
+  { label: 'Insurance', href: '/insurance' },
   { label: 'Knowledge Corner', href: '/knowledge-corner' },
   { label: 'Investor Services', href: '/investor-services' },
   { label: 'Disclosures', href: '/disclosures' },
   { label: 'SEBI SCORES 2.0', href: 'https://scores.sebi.gov.in/', kind: 'external' },
+  { label: 'IRDAI Bima Bharosa', href: insurance.irdaiGrievanceUrl, kind: 'external' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
   { label: 'Terms of Use', href: '/terms' },
   // Not a navigation target — reopens the privacy notice in place.
@@ -360,6 +534,7 @@ export const site = {
   googleBusiness,
   plannedMailboxes,
   statutory,
+  insurance,
   nav,
   primaryCta,
   footerLinks,
