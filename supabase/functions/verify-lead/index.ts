@@ -198,6 +198,15 @@ Deno.serve(async (req: Request) => {
     }
   }
 
+  // Email and mobile are each optional, but a lead with neither cannot be
+  // answered. Mirrors the check in src/components/ContactForm.astro.
+  const emailVal = form.get('email');
+  const mobileVal = form.get('mobile');
+  const hasContact = [emailVal, mobileVal].some((v) => typeof v === 'string' && v.trim() !== '');
+  if (!hasContact) {
+    return fail(400, 'Please enter an email address or a mobile number so we can get back to you.');
+  }
+
   const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim();
   // Hashed and held in memory only — the IP is never written anywhere, which
   // is the same posture as the analytics session_hash.

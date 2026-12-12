@@ -65,15 +65,19 @@ const turnstileSiteKey = site.turnstileSiteKey;
 
   <div class="sm:col-span-1">
     <label for={`${formId}-email`} class="block text-sm font-medium text-slate-700 mb-1">Email</label>
-    <input id={`${formId}-email`} name="email" type="email" required maxlength="200"
+    <input id={`${formId}-email`} name="email" type="email" maxlength="200"
       class="w-full min-h-[44px] rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent" />
   </div>
 
   <div class="sm:col-span-1">
     <label for={`${formId}-mobile`} class="block text-sm font-medium text-slate-700 mb-1">Mobile Number</label>
-    <input id={`${formId}-mobile`} name="mobile" type="tel" required maxlength="20"
+    <input id={`${formId}-mobile`} name="mobile" type="tel" maxlength="20"
       class="w-full min-h-[44px] rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent" />
   </div>
+
+  <p class="sm:col-span-2 -mt-2 text-xs text-slate-500">
+    Email or mobile number: please give at least one so we can get back to you.
+  </p>
 
   {showGoalFields && (
     <>
@@ -165,6 +169,21 @@ const turnstileSiteKey = site.turnstileSiteKey;
       const statusEl = form.querySelector('[data-form-status]');
       const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
       const dwellEl = form.querySelector('input[name="form_dwell_ms"]') as HTMLInputElement | null;
+
+      // Email and mobile are each optional, but one of them is not: without it
+      // there is no way to reach the visitor. verify-lead re-checks this.
+      const emailEl = form.querySelector('input[name="email"]') as HTMLInputElement | null;
+      const mobileEl = form.querySelector('input[name="mobile"]') as HTMLInputElement | null;
+      if (!emailEl?.value.trim() && !mobileEl?.value.trim()) {
+        if (statusEl) {
+          statusEl.textContent =
+            'Please enter an email address or a mobile number so we can get back to you.';
+          statusEl.classList.remove('hidden', 'text-green-700');
+          statusEl.classList.add('text-red-700');
+        }
+        emailEl?.focus();
+        return;
+      }
       if (dwellEl) dwellEl.value = String(Date.now() - formsReadyAt);
       if (submitBtn) submitBtn.disabled = true;
 

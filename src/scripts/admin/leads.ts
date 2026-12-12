@@ -86,26 +86,26 @@ function detailPanel(lead: Lead): HTMLElement {
   const wa = waNumber(lead.mobile);
 
   const actions = el('div', { class: 'flex flex-wrap gap-2' });
-  actions.append(
-    el(
-      'a',
-      {
-        href: `mailto:${lead.email}?subject=${encodeURIComponent(`Re: your request (${lead.form_name})`)}`,
-        class:
-          'inline-flex min-h-[44px] items-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50',
-      },
-      'Email',
-    ),
-    el(
-      'a',
-      {
-        href: `tel:${lead.mobile.replace(/[^\d+]/g, '')}`,
-        class:
-          'inline-flex min-h-[44px] items-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50',
-      },
-      'Call',
-    ),
-  );
+  const btnClass =
+    'inline-flex min-h-[44px] items-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50';
+  // Either contact field may be blank (the form needs only one of them).
+  if (lead.email) {
+    actions.append(
+      el(
+        'a',
+        {
+          href: `mailto:${lead.email}?subject=${encodeURIComponent(`Re: your request (${lead.form_name})`)}`,
+          class: btnClass,
+        },
+        'Email',
+      ),
+    );
+  }
+  if (lead.mobile) {
+    actions.append(
+      el('a', { href: `tel:${lead.mobile.replace(/[^\d+]/g, '')}`, class: btnClass }, 'Call'),
+    );
+  }
   if (wa) {
     actions.append(
       el(
@@ -215,7 +215,7 @@ function row(lead: Lead): HTMLElement {
       el(
         'span',
         { class: 'mt-0.5 block text-xs text-slate-500 truncate' },
-        `${lead.email} · ${fmtDateTime(lead.created_at)}`,
+        `${lead.email || lead.mobile} · ${fmtDateTime(lead.created_at)}`,
       ),
     ),
     el(
