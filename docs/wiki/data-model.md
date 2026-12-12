@@ -77,7 +77,7 @@ Secrets: `TURNSTILE_SECRET_KEY`, and optionally `SUBMIT_LEAD_URL` (defaults to `
 
 No longer called directly by the browser — `verify-lead` forwards to it, passing the visitor's `Origin` through so the allowlist below still applies. Pointing `PUBLIC_FORM_ENDPOINT` back here is the one-line rollback.
 
-`verify_jwt` is **off** — site visitors are anonymous, so authorisation is not the control here. Protections are the honeypot, field validation, and a per-email rate limit (3/hour).
+`verify_jwt` is **off** — site visitors are anonymous, so authorisation is not the control here. Protections are the honeypot, field validation, and a per-email rate limit (3/hour). **Since v12 (2026-12-12)** email and mobile are each optional but at least one is required; a given field must still look valid, the rate limit keys on the mobile number when there is no email, and a skipped field is stored as an empty string (both columns stay `NOT NULL`).
 
 Accepts `multipart/form-data` (what `ContactForm.astro` sends) and JSON (so it is testable with curl). Returns `{ ok, message?, error? }`; `ContactForm.astro` surfaces `error` directly so validation problems tell the visitor what to fix.
 
