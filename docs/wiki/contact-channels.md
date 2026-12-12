@@ -30,8 +30,8 @@ How a visitor reaches Abhijit across the site. Sources: [whatsapp-contact.md](..
 | Floating WhatsApp button | `wa.me/918976539234`, prefilled message "Hello Abhijit, I would like to know more about mutual fund investments and SIPs." | Every page, bottom-right, fixed position |
 | Direct email | `support@abhijitsinha.in` | Footer, `/schedule`, `/disclosures` |
 | Direct phone | `+91-8976539234`. Reachable during the office hours below (Mon–Sat 10am–7pm IST) — **note these are the Google Business Profile's opening hours, not a separately confirmed phone window.** This row read "Mon–Fri 10am–6pm" from the source spec until 2026-09-06; no phone-specific hours are rendered anywhere on the site, so the listing was taken as the authoritative public commitment | Footer, `/schedule` |
-| Homepage inquiry form | Name, Email, Mobile, Investment Goal, Mode (SIP/Lump Sum), Message | `/` `#contact` |
-| Investor Services request form | Name, Email, Mobile, Service Category dropdown, Message. **No folio field** — the source spec listed one and it was deliberately removed (see below) | `/investor-services` |
+| Homepage inquiry form | Name, Email, Mobile (either one, not both required), Investment Goal, Mode (SIP/Lump Sum), Message | `/` `#contact` |
+| Investor Services request form | Name, Email, Mobile (either one, not both required), Service Category dropdown, Message. **No folio field** — the source spec listed one and it was deliberately removed (see below) | `/investor-services` |
 | Scheduler | Booking UI — `scheduler.provider` in `site.ts` is set to **Calendly**; the component stays provider-agnostic so the spec-era "TBD (Cal.com / Calendly / Google)" is still a one-line swap | `/schedule` — see [page-schedule](page-schedule.md) |
 | LinkedIn | `distributor.linkedin` in `site.ts`, opens in a new tab | `/` `#about`, under the profile credentials card |
 | Office / Google Business Profile | `distributor.address.full` + `distributor.officeHours.display`; "View on Google", "Get Directions" and "Review us on Google" links from `googleBusiness` in `site.ts` | Address: footer (every page), `/schedule` logistics card, `/` `#contact`, `/disclosures`, `/terms`. Links: footer, `/schedule`, `/` `#contact` |
@@ -103,3 +103,11 @@ Identifiers live in `googleBusiness` in `site.ts`: place ID `ChIJ9zAUWBnB5zsRUOR
 ## Sources
 
 Original specs, kept as provenance and not more current than this page: [whatsapp-contact.md](../sources/whatsapp-contact.md), [homepage.md](../sources/homepage.md), [schedule.md](../sources/schedule.md), [investor-services.md](../sources/investor-services.md). Where this page and a spec disagree, check the shipped code first (see `AGENTS.md`). Evidence: primary (the owner's design specs).
+
+## Email or mobile: either one, not both (2026-12-12)
+
+Abhijit asked why mobile was mandatory. Both fields are now optional, but at least one is required, since a lead with neither cannot be answered. The rule is checked twice, with the same wording: in `ContactForm.astro` (blocks the submit, shows "Please enter an email address or a mobile number so we can get back to you.") and in `verify-lead` (400), because a bot can post straight at the endpoint.
+
+- **No schema change.** `leads.email` and `leads.mobile` stay `NOT NULL`; a skipped field arrives as an empty string.
+- **Admin inbox:** the Email and Call buttons only render when that field has a value, and the row summary falls back to the mobile number.
+- **Unverified risk:** `submit-lead` (source not in repo) may reject an empty email or mobile, and its 3/hour per-email limit would treat every mobile-only lead as the same email. Test one email-only and one mobile-only enquiry on production after `verify-lead` is deployed, then delete them.
